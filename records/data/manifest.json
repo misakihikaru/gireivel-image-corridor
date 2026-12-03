@@ -1,7 +1,18 @@
 {
   "version": 1,
-  "total": 36,
+  "total": 37,
   "months": [
+    {
+      "month": "2026-12",
+      "path": "data/2026-12-3f55d522609c14d3.json",
+      "count": 1,
+      "personas": {
+        "lacrevex": 1
+      },
+      "media": {
+        "text": 1
+      }
+    },
     {
       "month": "2026-11",
       "path": "data/2026-11-a235825b7d7657d3.json",
