@@ -1,18 +1,19 @@
 {
   "version": 1,
-  "total": 41,
+  "total": 42,
   "months": [
     {
       "month": "2026-12",
-      "path": "data/2026-12-aeed170d2862d3e3.json",
-      "count": 5,
+      "path": "data/2026-12-2d7c5090ebb6972b.json",
+      "count": 6,
       "personas": {
+        "rezel": 1,
         "lacrevex": 3,
         "chronoa": 2
       },
       "media": {
-        "hold": 2,
-        "text": 3
+        "text": 4,
+        "hold": 2
       }
     },
     {
