@@ -22,18 +22,20 @@ test('one registry supplies entrance and all room maps; switch remains next to m
       assert.equal(d.querySelectorAll('.manor-tools').length, 1);
       assert.equal(d.querySelector('.manor-tools').firstElementChild.dataset.languageSwitch, '');
       assert.equal(d.querySelector('.manor-tools').lastElementChild.textContent.trim(), 'MANOR MAP');
-      assert.equal(d.querySelectorAll(file === 'index.html' ? '.map-links a' : '.manor-navigation nav a').length, file === 'index.html' ? 6 : 7);
+      assert.equal(d.querySelectorAll('.manor-navigation nav a').length, 7);
       const original = d.querySelector('h1').textContent;
       w.GireivelI18n.setLanguage('en');
       w.GireivelI18n.setLanguage('ja');
       assert.equal(d.querySelector('h1').textContent, original);
-      if (file !== 'index.html') {
+      assert.equal(d.querySelectorAll('.manor-bar').length,1);
+      assert.equal(d.querySelectorAll('.manor-navigation [aria-current=page]').length,1);
+      {
         d.querySelector('.manor-map-button').click();
         assert.equal(d.querySelector('.manor-navigation').open, true);
         d.querySelector('.manor-navigation-close').click();
         assert.equal(d.activeElement, d.querySelector('.manor-map-button'));
         assert.equal(d.body.classList.contains('manor-map-active'), false);
-      } else assert.equal(d.querySelector('[data-manor-map]').inert, true);
+      }
     } finally { await new Promise(resolve => w.setTimeout(resolve, 0)); w.close(); }
   }
 });
@@ -98,4 +100,29 @@ test('silence has no score and a challenged assumption can be withdrawn',async()
     assert.equal(w.objection.pattern,'withdrawn');
     assert.ok(!JSON.stringify(w.objection).includes('words never to be stored'));
   } finally {await new Promise(resolve=>setImmediate(resolve)); w.close();}
+});
+
+test('every entrance has one compass, a reachable home, and a map that preserves the current page', async () => {
+  const files = ['index.html','image-corridor/index.html','image-corridor/archive.html',
+    'gallery/index.html','observation-chamber/index.html','heresy-collection/index.html','records/index.html',
+    ...['index','chronoa','vells','rezel','lacrevex'].map(name=>'sound/'+name+'.html'),
+    ...fs.readdirSync(path.join(root,'inner')).filter(name=>name.endsWith('.html')).map(name=>'inner/'+name)];
+  for (const file of files) {
+    const w=setup(file).window, d=w.document;
+    try {
+      assert.equal(d.querySelectorAll('body > .manor-bar').length,1,file);
+      assert.equal(d.querySelector('.manor-brand').pathname,'/index.html',file);
+      const doors=[...d.querySelectorAll('.atlas-lists [data-room-id]')];
+      const position=doors.findIndex(link=>link.hasAttribute('aria-current'));
+      assert.equal(doors.length,15);
+      assert.ok(position>=0);
+      assert.equal(d.querySelector('[rel=prev]').href,doors.at(position-1).href,file);
+      assert.equal(d.querySelector('[rel=next]').href,doors[(position+1)%doors.length].href,file);
+      if(doors[position].pathname.replace(/index\.html$/,'')===w.location.pathname.replace(/index\.html$/,'')){
+        d.querySelector('.manor-map-button').click();
+        doors[position].click();
+        assert.equal(d.querySelector('#manor-atlas').open,false,file);
+      }
+    } finally {await new Promise(resolve=>w.setTimeout(resolve,0));w.close()}
+  }
 });

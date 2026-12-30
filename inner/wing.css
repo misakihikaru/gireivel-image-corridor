@@ -106,3 +106,33 @@ summary,.program{gap:12px}
 .play-rift{position:absolute;margin:0;padding:11px 22px;border:1px solid var(--gold);background:#0a0708e6;color:var(--paper);font-size:16px}
 .play-rift:disabled{cursor:progress}
 #film-status{color:var(--gold);font-size:14px}
+
+/* Four distinct responses for the seal, the frame, the key and the premise. */
+body .pages .sealed button[data-action=open] {
+  margin:16px 0 6px;position:relative;
+  background:radial-gradient(circle at 30% 25%,#bb4531,#801915 48%,#4e0d09 80%);
+  box-shadow:0 5px 11px #47271e6b,inset 0 0 0 5px #791712,inset 0 0 0 6px #c17e51,inset 0 0 0 10px #6c110f;
+  transition:filter .25s,scale .25s;
+}
+.sealed button:before {content:"✧";display:block;font-size:22px;line-height:1.1;color:#e6b886}
+.sealed button:is(:hover,:focus-visible) {filter:brightness(1.18);scale:1.05}
+.sealed #report:not([hidden]),.pages details[open]>:not(summary),#cut>p,#case>blockquote {animation:unfold .38s ease-out}
+@keyframes unfold {from{opacity:.35;translate:0 6px}}
+.vacant {position:relative;transition:color .3s,outline-color .3s}
+.vacant:after {content:"＋";position:absolute;bottom:16%;font:24px/1 Georgia,serif;transition:rotate .4s}
+.vacant:is(:hover,:focus-visible) {outline-color:#f5b666;color:#ffda9d}
+.vacant:is(:hover,:focus-visible):after {rotate:90deg}
+.frame-label {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.lock button[data-action=key] {display:inline-flex;align-items:center;gap:18px;margin-inline:0;font-size:18px}
+.lock svg {width:48px;height:28px;transition:rotate .8s}
+.lock button[aria-pressed=true] svg {rotate:180deg;color:#ff9176}
+#case label {display:flex;align-items:center;min-height:44px;gap:12px}
+#case input {cursor:pointer;margin:0;accent-color:#b34a3a}
+#case label+p {line-height:2;text-decoration:line-through solid transparent;transition:color .34s,text-decoration-color .34s}
+#case label:has(:not(:checked)[type=checkbox])+p {color:#c3afa2;text-decoration-color:#df5747}
+.names {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1vw}
+.names button {margin:0;min-height:48px;font:clamp(13px,3.5vw,17px) Georgia,serif}
+.names button[aria-pressed=true],.program[aria-pressed=true],.pages button[data-action^=play]:not(.play-rift)[aria-pressed=true] {background:linear-gradient(0deg,#9c36282b,transparent);box-shadow:inset 0 -1px #d84934}
+@media(prefers-reduced-motion:reduce) {
+  .sealed button:is(:hover,:focus-visible) {scale:1}
+}

@@ -22,33 +22,6 @@ body [data-manor-english] { overflow-wrap: anywhere; }
 body h1[data-manor-english] { font-size: 64px; line-height: 1.14; font-weight: 400; letter-spacing: 0; }
 body .hero #manor-title { font-size: 96px; }
 body .chamber-title h1[data-manor-english] { font-size: 52px; }
-.manor-tools {
-  position: fixed; top: max(16px, env(safe-area-inset-top)); right: max(20px, env(safe-area-inset-right));
-  z-index: 40; display: flex; align-items: center; gap: 18px; min-height: 40px;
-  padding: 4px 8px; background: rgba(5,5,5,.88); border-bottom: 1px solid var(--manor-line);
-}
-.manor-tools .language-switch { position: relative; inset: auto; box-sizing: border-box; width: 82px; height: 32px; flex-shrink: 0; box-shadow: none; }
-.manor-tools .language-option { width: 38px; min-width: 0; padding: 0; font: 10px/1 var(--manor-english); }
-.manor-tools :is(.map-toggle, .manor-map-button) {
-  position: static; padding: 8px 0; border: 0; background: none; color: var(--manor-ink);
-  font: 11px/1.5 var(--manor-english); letter-spacing: 0; cursor: pointer;
-}
-.manor-tools button:focus-visible { outline: 1px solid var(--manor-ink); outline-offset: 3px; }
-body:has(.manor-tools) > :is(.site-header, .gallery-header, .chamber-header, .masthead) { padding-top: 72px; height: auto; min-height: 118px; }
-body:has(.manor-tools) { --header-height: 130px; }
-.manor-navigation {
-  box-sizing: border-box; position: fixed; inset: 0 0 0 auto; margin: 0;
-  width: min(480px, 100%); max-width: 100%; height: 100dvh; max-height: 100dvh;
-  padding: 36px; background: #090909; color: var(--manor-ink); border: 0; border-left: 1px solid var(--manor-line);
-}
-.manor-navigation::backdrop { background: rgba(0,0,0,.76); }
-.manor-navigation-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 32px; }
-.manor-navigation-top p { font: 14px var(--manor-english); }
-.manor-navigation-close { width: 44px; height: 44px; padding: 0; border: 0; background: none; color: inherit; font: 28px var(--manor-ui); cursor: pointer; }
-.manor-navigation a { display: flex; gap: 20px; padding: 23px 0; border-top: 1px solid var(--manor-line); color: var(--manor-ink); text-decoration: none; font: 15px/1.5 var(--manor-english); }
-.manor-navigation a span:first-child { color: var(--manor-muted); font-size: 12px; }
-.manor-navigation a[aria-current="page"] { border-left: 2px solid #7d1f1f; padding-left: 12px; }
-.manor-navigation a:hover, .manor-navigation a:focus-visible { color: #fff; border-top-color: #7d1f1f; }
 body.manor-map-active { overflow: hidden; }
 .manor-transition { position: fixed; inset: 0; background: #050505; opacity: 0; pointer-events: none; z-index: 2000; transition: opacity 220ms ease; }
 .manor-transition.is-leaving { opacity: 1; }
@@ -59,12 +32,11 @@ body :is(.room-door, .chamber-door, .lineage-card):active { border-color: #a33e3
 @keyframes manor-arrival { from { opacity: .35; translate: 0 8px; } to { opacity: 1; translate: 0 0; } }
 html.manor-paused *, html.manor-paused *::before, html.manor-paused *::after { animation-play-state: paused !important; }
 @media (max-width: 700px) {
-  .manor-tools { top: max(10px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right)); gap: 14px; }
   body h1[data-manor-english] { font-size: 36px; }
   body .hero #manor-title { font-size: 58px; }
   body .chamber-title h1[data-manor-english] { font-size: 34px; }
   body :is(input, textarea, select) { font-size: 16px; }
-  .manor-navigation { padding: 22px; }
+
   body .threshold h1[data-manor-english] { max-width: 100%; }
   body .threshold h1[data-manor-english] span { padding-left: 0; }
   body .threshold:has(.threshold-copy) { grid-template-columns: minmax(0, 1fr); }
@@ -99,18 +71,6 @@ body[data-manor-room="image-corridor"] { --manor-rule: rgba(232,226,216,.18); }
 body[data-manor-room="image-corridor"] :is(h2, h3) { letter-spacing: 0; }
 body[data-manor-room="image-corridor"] .section-label { color: #b0a79d; }
 body[data-manor-room="image-corridor"] .entrance-copy { font-size: 17px; line-height: 2.1; }
-body[data-manor-room="image-corridor"] .site-header { z-index: 60; }
-body[data-manor-room="image-corridor"] .manor-seal { width: 38px !important; height: 48px !important; border: 0 !important; flex: 0 0 38px; }
-body[data-manor-room="image-corridor"] .manor-seal img { display: block; width: 38px; height: 48px; object-fit: cover; }
-body[data-manor-room="image-corridor"] .manor-tools { z-index: 70; border-bottom-color: rgba(232,226,216,.22); }
-body[data-manor-room="image-corridor"] .manor-tools .language-switch { border: 0; background: none; backdrop-filter: none; }
-body[data-manor-room="image-corridor"] .manor-tools .language-switch::before { background: transparent; border: 0; border-bottom: 1px solid #a45249; }
-body[data-manor-room="image-corridor"] .manor-tools .language-option { height: 28px; }
-body[data-manor-room="image-corridor"].is-map-open .manor-tools { visibility: hidden; }
-body[data-manor-room="image-corridor"] .manor-navigation { background: #090909 url('./assets/images/gireivel-emblem.jpg') center 88% / 130px auto no-repeat; }
-body[data-manor-room="image-corridor"] .manor-navigation nav { background: #090909; }
-body[data-manor-room="image-corridor"] .manor-navigation a { align-items: baseline; }
-body[data-manor-room="image-corridor"] .manor-navigation a span:last-child { min-width: 0; overflow-wrap: anywhere; }
 body[data-manor-room="image-corridor"] :is(.enter-button, .archive-link) { position: relative; gap: 24px; }
 body[data-manor-room="image-corridor"] .enter-button::after {
   content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 1px;
@@ -127,11 +87,6 @@ body[data-manor-room="image-corridor"] .entrance-content { width: 100%; text-ali
 body[data-manor-room="image-corridor"] .entrance h1 { font-size: 76px; max-width: 100%; }
 body[data-manor-room="image-corridor"] .entrance-copy { max-width: 580px; margin: 44px 0 0; }
 body[data-manor-room="image-corridor"] :is(.zero-layer-copy, .exit-copy) { max-width: 640px; margin-inline: auto; line-height: 2.2; }
-@media (min-width: 1000px) {
-  body[data-manor-room="image-corridor"] > .site-header { padding-top: 16px; min-height: 88px; height: 88px; }
-  body[data-manor-room="image-corridor"] > .site-header > :last-child { margin-right: 230px; }
-  body[data-manor-room="image-corridor"] { --header-height: 96px; }
-}
 @media (max-width: 700px) {
   body[data-manor-room="image-corridor"] .entrance { padding-top: 158px; background-position: 62% center; }
   body[data-manor-room="image-corridor"] .entrance-content { padding-inline: 8px; }
@@ -145,16 +100,251 @@ body[data-manor-room="image-corridor"] :is(.zero-layer-copy, .exit-copy) { max-w
 
 html[lang="ja"] .bilingual>[lang="en"],html[lang="en"] .bilingual>[lang="ja"]{display:none!important}
 .bilingual>[lang="ja"]{font-family:var(--manor-japanese);letter-spacing:.04em}
-.manor-navigation,.manor-map{overflow-y:auto;overscroll-behavior:contain}
-.inner-links{margin:26px 0 35px;border-top:1px solid #86644777;text-align:left}
-.inner-links p{font:11px Georgia,serif;letter-spacing:.25em;color:#c19d72;margin:24px 0 14px}
-body .inner-links a,body a.inner-scar{display:flex;color:#e1d5c7;text-decoration:none;gap:18px;align-items:center;padding:13px 0;min-height:45px;font:14px/1.6 Georgia,serif;border-top:1px solid #ffffff1c}
-body .inner-links a>span:first-child{font:12px Georgia,serif;color:#b49470;width:22px}
-body .inner-links a:hover,body .inner-links a:focus-visible{color:white;border-color:#ba8d64}
-body .inner-links a .bilingual span{font-size:14px;color:inherit}
-body a.inner-scar{color:#ef9393}
 .fresh-trace:after{content:'  ✦ NEW';color:#d8ae82;letter-spacing:.12em}
 .manor-act{display:inline-block;cursor:pointer;color:#ead5af;background:transparent;border:0;border-bottom:1px solid #b08a5e99;text-decoration:none;font:15px/1.7 var(--manor-english);padding:10px 0;margin:8px 20px 8px 0;text-align:left}
 .manor-act:is(:hover,:focus-visible){color:#fff;border-color:#ffb18f}
 .manor-act:focus-visible, .inner-links a:focus-visible{outline:1px solid #eab789;outline-offset:4px}
 @media(prefers-reduced-motion:reduce){html:focus-within,html{scroll-behavior:auto!important}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* A single lintel across the estate. All dimensions include the device inset. */
+html:root {
+  --bar-size: 68px;
+  --bar-edge: calc(var(--bar-size) + env(safe-area-inset-top, 0px));
+  --brass: #dab282;
+  --blood: #d44742;
+  --wire: #dcb37f38;
+  scroll-padding-top: calc(var(--bar-edge) + 14px);
+}
+body[data-manor-room] { --header-height: var(--bar-edge); }
+body > :is(.skip-link,.skip):focus { z-index: 1300; }
+body .manor-bar {
+  position:fixed; inset:0 0 auto; z-index:300; height:var(--bar-edge);
+  padding:env(safe-area-inset-top,0px) max(3.6vw,env(safe-area-inset-right)) 0 max(3.6vw,env(safe-area-inset-left));
+  display:grid; grid-template-columns:1fr auto 1fr; align-items:center;
+  font:12px/1.35 var(--manor-english); color:#f1e5d6; letter-spacing:.1em;
+  background:linear-gradient(105deg,#100b0bea,#0c0908cd 47%,#0c0909ed);
+  border-bottom:1px solid var(--wire); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
+  transition:background-color .32s,box-shadow .32s;
+}
+body .manor-bar.reading {background-color:#09060661;box-shadow:0 5px 28px #05030335}
+.manor-progress {position:absolute;bottom:-1px;inset-inline:0;height:1px;transform-origin:left;background:linear-gradient(90deg,#7e1816,#ce422e 94%,#f2be79);box-shadow:0 0 7px #bf372c8a}
+body .manor-bar :is(a,button),body .atlas-top button {
+  display:flex;align-items:center;justify-content:center;gap:14px;min-height:44px;padding:0;margin:0;
+  border:none;background:none;color:inherit;text-decoration:none;cursor:pointer;
+  font:inherit;letter-spacing:inherit;transition:color .2s,filter .2s;
+}
+body .manor-bar .manor-brand {display:flex;justify-self:start;letter-spacing:.24em;font-size:16px}
+.manor-brand b {font-weight:400}
+.manor-brand svg {width:45px;height:40px;color:var(--brass);overflow:visible}
+.manor-brand .iris {transition:transform .36s ease-out;filter:drop-shadow(0 0 4px #e73126aa)}
+body .manor-bar :is(a,button):is(:hover,:focus-visible),body .atlas-top button:hover {color:#ffddb2;filter:brightness(1.19)}
+body :is(.manor-bar,.manor-navigation,.room-tools) :is(a,button):focus-visible {outline:1px solid #f2c388;outline-offset:1px}
+.manor-compass,.manor-compass div,.manor-tools {display:flex;align-items:center;justify-content:center}
+.manor-compass div {gap:15px;text-align:center;letter-spacing:.17em;min-width:278px}
+.manor-compass i {font:italic 15px var(--manor-english);color:var(--brass);letter-spacing:.04em}
+.manor-compass i:after {content:"";display:inline-block;vertical-align:middle;margin-left:15px;width:4px;height:4px;transform:rotate(45deg);background:#c93e35;box-shadow:0 0 8px #fc493f94}
+body .manor-compass a {width:46px;color:#c8aa89}
+.manor-compass svg {width:18px;height:18px;transition:translate .24s}
+.manor-compass [rel=prev] svg {transform:rotate(180deg)}
+.manor-compass [rel=prev]:is(:hover,:focus-visible) svg {translate:-4px}
+.manor-compass [rel=next]:is(:hover,:focus-visible) svg {translate:4px}
+.manor-tools {justify-self:end;gap:21px}
+.manor-tools .language-switch {
+  position:relative;inset:auto;display:grid;grid-template-columns:38px 38px;width:76px;height:44px;z-index:auto;
+  padding:0;border:0;background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+.manor-tools .language-switch:before {inset:auto auto 4px 9px;width:20px;height:1px;background:var(--blood);border:none;box-shadow:0 0 6px #d33b32}
+body .manor-tools .language-option {color:#ad9d91;font:11px var(--manor-english);letter-spacing:.06em}
+body .manor-tools .language-option[aria-pressed=true] {color:#ffecd5}
+body .manor-tools .manor-map-button {font-size:11px;letter-spacing:.15em;position:relative;padding-left:22px}
+.manor-map-button:before {content:"";position:absolute;inset:12px auto 12px 0;border-left:1px solid var(--wire)}
+.manor-map-button svg {width:25px;height:25px;color:var(--brass)}
+.manor-map-button path+path {transform-origin:center;transition:transform .35s,color .35s;color:#e45548}
+.manor-map-button:is(:hover,:focus-visible) path+path {transform:rotate(90deg) scale(1.22);color:#fab77f}
+body .manor-bar :is(a,button):active svg {scale:.89}
+
+/* Room-only actions travel with the top of the page. */
+.room-tools {
+  position:absolute;inset:var(--bar-edge) 0 auto;z-index:5;display:flex;align-items:center;justify-content:center;
+  min-height:46px;background:linear-gradient(#0c090995,transparent);pointer-events:none;
+}
+body .room-tools > * {pointer-events:auto}
+body .room-tools :is(.chamber-nav,.header-nav) {display:flex;gap:clamp(14px,3.3vw,56px);justify-content:center;align-items:center;color:#d8c1a8;font:11px var(--manor-english);letter-spacing:.14em}
+body .room-tools :is(a,button) {display:inline-flex;align-items:center;min-height:44px;text-decoration:none;padding:0 2px;gap:8px}
+body .room-tools :is(a,button):hover {color:#ffe3bb;border-color:var(--blood)}
+body .room-tools :is(.chamber-status,.observation-status) {color:#cfbca8}
+body[data-manor-room="traces"] {padding-top:var(--bar-edge)}
+body[data-manor-room="heresy-collection"] {padding-top:calc(var(--bar-edge) + 48px)}
+body[data-manor-room="heresy-collection"] .room-aside {top:calc(var(--bar-edge) + 12px)}
+body[data-manor-room="heresy-collection"] .room-tools {justify-content:end;padding-right:5vw}
+body[data-manor-room="heresy-collection"] .room-tools button {font-size:13px;color:var(--brass)}
+body[data-manor-room="image-corridor"] .room-tools:has(.observation-status) {position:fixed;pointer-events:none;justify-content:end;padding-right:4vw;min-height:34px;background:none}
+body .room-tools .observation-status {pointer-events:none;text-shadow:0 1px 3px #000}
+body[data-manor-room="gireivel-gallery"] .hero,body[data-manor-room="resonance-hall"] :is(.entrance,.chamber-page-room) {padding-top:max(132px,calc(var(--bar-edge) + 64px))}
+
+/* The two wings form one index. */
+body dialog.manor-navigation {
+  position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(1150px,94vw);max-width:none;
+  height:fit-content;max-height:92dvh;padding:0;overflow:auto;overscroll-behavior:contain;
+  background:radial-gradient(ellipse at 88% 20%,#26161175,transparent 63%),#0e0a0a;
+  color:#f5e9d9;border:1px solid #ab805b85;box-shadow:0 36px 100px #000b;
+  font:14px/1.45 var(--manor-english);text-align:left;letter-spacing:.04em;scrollbar-color:#775645 #100c0b;
+}
+.manor-navigation[open] {animation:atlas-open .36s cubic-bezier(.19,.73,.25,1)}
+body .manor-navigation::backdrop {background:#030202c9;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+.atlas-top {position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;height:64px;letter-spacing:.3em;padding:0 20px 0 32px;background:#100c0bf7;border-bottom:1px solid var(--wire)}
+.atlas-top span:before {content:"";display:inline-block;width:7px;height:7px;rotate:45deg;background:#c43a32;box-shadow:0 0 14px #bc362a;margin:0 22px 2px 0}
+body .atlas-top button {width:44px;color:var(--brass)}
+.atlas-top svg {width:23px;height:23px;transition:rotate .28s}
+.atlas-top button:hover svg {rotate:90deg}
+.atlas-page {display:grid;grid-template-columns:31% minmax(0,1fr)}
+.atlas-art {position:relative;isolation:isolate;overflow:hidden;background:#170e0d url(assets/manor/corridor.webp) center/cover}
+.atlas-art img,.atlas-art:after {position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover;object-position:center 32%;z-index:-2}
+.atlas-art img {animation:atlas-focus .52s ease-out}
+.atlas-art:after {content:"";z-index:-1;background:linear-gradient(0deg,#090506fa,#0c050698 28%,transparent 68%),linear-gradient(90deg,transparent 80%,#0d07076b)}
+.atlas-caption {position:absolute;bottom:7%;left:9%;right:6%}
+.atlas-caption i {display:block;font-size:15px;letter-spacing:.15em;color:#f8c58b;white-space:pre}
+.atlas-caption i:before {content:"";display:inline-block;width:36px;height:1px;background:#da4739;vertical-align:middle;margin:0 14px 3px 0}
+.atlas-caption strong {display:block;margin-top:14px;font:normal clamp(25px,2.45vw,36px)/1.12 var(--manor-english);text-wrap:balance;overflow-wrap:anywhere}
+.atlas-lists {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(20px,3vw,52px);padding:clamp(20px,3vw,46px)}
+.atlas-lists :is(nav,.inner-links)>p {font:12px var(--manor-english);letter-spacing:.27em;color:var(--brass);margin:0 0 20px}
+.atlas-lists :is(nav,.inner-links)>p:after {content:"";display:inline-block;vertical-align:middle;margin-left:18px;width:36px;height:1px;background:var(--wire)}
+body .atlas-lists a[data-room-id] {
+  position:relative;display:grid;grid-template-columns:31px 1fr 18px;gap:9px;align-items:center;
+  color:#e8dbcd;border-top:1px solid #fbdebe22;min-height:clamp(48px,6.4vh,65px);padding:8px 6px;
+  text-decoration:none;font:13px/1.55 var(--manor-english);letter-spacing:.055em;scroll-margin-top:68px;
+  background:linear-gradient(90deg,#96302442,transparent) 0 50% / 0 100% no-repeat;
+  transition:color .22s,border-color .22s,background-size .4s;
+}
+.atlas-lists a[data-room-id] i {position:relative;font-size:13px;color:#ceac87}
+.atlas-lists a.scarred i:after {content:"";position:absolute;left:21px;top:4px;height:10px;width:1px;rotate:28deg;background:#b94239}
+.atlas-lists a svg {width:16px;height:16px;opacity:.5;color:var(--brass);transition:opacity .22s,translate .22s}
+body .atlas-lists a[aria-current=page] {background-size:100% 100%;color:#ffdfb1;border-top-color:#bd5340}
+.atlas-lists a[aria-current=page] svg {display:none}
+.atlas-lists a[aria-current=page]:after {content:"";width:7px;height:7px;rotate:45deg;background:#e05c4d;box-shadow:0 0 12px #da493d;justify-self:center}
+body .atlas-lists a[data-room-id]:is(:hover,:focus-visible,:active) {color:white;border-top-color:#da976d;background-size:100% 100%}
+.atlas-lists a:is(:hover,:focus-visible) svg {opacity:1;translate:2px -2px}
+.atlas-lists :is(.manor-scar,.inner-scar) {grid-column:1/-1;margin-top:16px;color:#e59587;overflow-wrap:anywhere}
+.atlas-lists .inner-scar {text-decoration:none;padding:8px 0}
+@keyframes atlas-open {from{opacity:0;transform:translateY(12px) scale(.988)}}
+@keyframes atlas-focus {from{opacity:.4;transform:scale(1.035)}}
+@media(max-width:1000px) {
+  body .manor-tools .manor-map-button span {display:none}
+  body .manor-tools .manor-map-button {width:46px;padding:0}
+  .manor-map-button:before {left:-8px}
+  .manor-tools {gap:14px}
+  .atlas-page {grid-template-columns:1fr}
+  .atlas-art {height:clamp(105px,20vh,170px)}
+  .atlas-caption {bottom:18%;left:5%}
+  .atlas-caption strong {margin-top:6px}
+  .atlas-art:after {background:linear-gradient(90deg,#0a0505ea,transparent 82%)}
+}
+@media(max-width:800px) {
+  body .manor-bar .manor-brand b {display:none}
+  body .manor-bar {grid-template-columns:auto 1fr auto;padding-inline:2vw}
+  .manor-compass div {min-width:0}
+  .manor-compass {width:100%;max-width:360px;justify-self:center;justify-content:space-between}
+}
+@media(max-width:640px) {
+  html:root {--bar-size:58px}
+  .manor-brand svg {width:39px}
+  body .manor-bar .manor-brand {width:44px}
+  .manor-compass div {font-size:10px;line-height:1.4;letter-spacing:.1em;max-width:132px;text-wrap:balance}
+  .manor-compass i {display:none}
+  body .manor-compass a {width:36px;flex-shrink:0}
+  .manor-compass svg {width:15px}
+  .manor-tools {gap:1px}
+  .manor-tools .language-switch {grid-template-columns:34px 34px;width:68px}
+  .manor-tools .language-switch:before {left:7px}
+  html[lang=en] .manor-tools .language-switch:before {transform:translateX(34px)}
+  body .manor-tools .language-option {width:34px}
+  .manor-map-button:before {display:none}
+  body .manor-tools .manor-map-button {width:44px}
+  body .room-tools :is(.chamber-nav,.header-nav) {font-size:10px;letter-spacing:.06em;gap:clamp(7px,3vw,18px);width:100%;flex-wrap:wrap}
+  body dialog.manor-navigation {width:100%;height:100dvh;max-height:100dvh;max-width:100%;border:none}
+  .atlas-top {height:56px;padding:0 10px 0 22px;font-size:13px}
+  .atlas-art {height:110px}
+  .atlas-caption strong {font-size:21px}
+  .atlas-caption i {font-size:12px}
+  .atlas-lists {grid-template-columns:1fr;padding:22px 6vw max(24px,env(safe-area-inset-bottom))}
+  .atlas-lists :is(nav,.inner-links)>p {margin-bottom:12px}
+  .atlas-lists .inner-links {margin-top:30px}
+  body .atlas-lists a[data-room-id] {min-height:48px;font-size:13px}
+}
+@media(max-width:374px) {
+  body .manor-bar {padding-inline:4px}
+  .manor-compass span {display:none}
+  .manor-compass i {display:inline;font-size:14px;min-width:34px}
+  .manor-compass i:after {display:none}
+}
+
+/* Smaller display cut, with full-size text fields and comfortable leading. */
+body[data-manor-room] {font-size:15px}
+body .manor-home .hero #manor-title {font-size:clamp(44px,7.3vw,90px)}
+body .manor-home .hero {padding-top:calc(var(--bar-edge) + clamp(24px,4.6vh,58px))}
+body .manor-home .room-title {font-size:clamp(15px,1.38vw,20px)}
+body .manor-home .visiting {font-size:14px}
+body h1[data-manor-english] {font-size:clamp(32px,5vw,57px)}
+body[data-manor-room="image-corridor"] .entrance h1 {font-size:clamp(40px,6vw,68px)}
+body .chamber-title h1[data-manor-english] {font-size:clamp(32px,4vw,47px)}
+body :is(.hero-copy,.entrance-copy,.intro-text,.story,.entry-text,.observation-text,.closing-copy),
+body[data-manor-room="image-corridor"] .entrance-copy {font-size:clamp(15px,1.22vw,17px)}
+body[data-inner] .front h1 {font-size:clamp(42px,6.25vw,98px)}
+body[data-inner] .front blockquote {font-size:clamp(16px,1.35vw,19px)}
+body[data-inner] .front .subtitle {font-size:16px}
+body[data-inner] main h2 {font-size:clamp(22px,2.7vw,34px)}
+@media(max-width:720px){
+  body[data-inner] .front h1 {font-size:clamp(32px,9.8vw,60px)}
+  body[data-inner] .front .subtitle {font-size:15px}
+}
+body main :is(.route,.manor-act,.line-button,.enter-button,.archive-link,.primary-action,.primary,.text-action,.filter-button,.program,summary,button[data-action],.quiet-button,.search-button,.more) {
+  transition:color .25s,background-color .25s,border-color .25s,box-shadow .25s,scale .18s;
+}
+body main :is(.route,.manor-act,.line-button,.enter-button,.archive-link,.primary-action,.primary,.text-action,.filter-button,.program,summary,button[data-action],.quiet-button,.search-button,.more):is(:hover,:focus-visible) {
+  border-color:#ce874f;box-shadow:inset 0 -1px #d68d55;background-color:#ca834811;
+}
+body main :is(button:not(:disabled),.route,.room-door,.chamber-door,summary):active {scale:.987}
+body .manor-home .room-door:after {
+  content:"";position:absolute;right:19px;top:19px;width:12px;height:12px;border:0;
+  background:linear-gradient(currentColor,currentColor) top / 100% 1px no-repeat,linear-gradient(currentColor,currentColor) right / 1px 100% no-repeat,linear-gradient(-45deg,transparent 46%,currentColor 47% 53%,transparent 54%);
+  color:var(--brass);transition:translate .3s,opacity .3s;opacity:.72;
+}
+body .manor-home .room-door:is(:hover,:focus-visible):after {translate:3px -3px;opacity:1}
+.portraits a img {transition:transform .5s,filter .5s}
+.portraits a:is(:hover,:focus-visible) img {transform:scale(1.05);filter:brightness(1.2)}
+@media(prefers-reduced-motion:reduce){
+  .manor-bar .iris,.portraits a img,.manor-home .room-door:before {transform:none!important}
+  body main :is(a,button,summary):active {scale:none!important}
+  .manor-compass a svg,.atlas-lists a svg,.manor-home .room-door:after {translate:none!important}
+}
+@media (max-width:720px) {
+  body[data-inner] .front:before {top:var(--bar-edge);background-position:55% 22%}
+}
+@media (max-width:1000px) {
+  .atlas-art img {object-position:50% 21%}
+}
+@media (max-width:640px) {
+  .atlas-art img {object-position:50% 17%}
+  .manor-compass {max-width:260px}
+  .manor-compass div {flex:1;min-width:0}
+  body .manor-compass a {width:39px}
+}
+@media (prefers-reduced-motion:reduce) {
+  .chamber-view.is-active {opacity:1;transform:none}
+}
+/* The corridor already offsets each panel by 150px. */
+html:root:has(body[data-manor-room="image-corridor"]) {scroll-padding-top:0}
+.atlas-lists a small {display:block;color:var(--brass);letter-spacing:.19em;font:10px/1.4 var(--manor-english);margin-bottom:2px}
+@media (prefers-reduced-motion:no-preference) {
+  main :is(.portraits a,.lineage-card button,.vacant,.program,.choice,summary):is(:hover,:active) {
+    background-image:radial-gradient(155px circle at var(--glint-x,50%) var(--glint-y,50%),#eba65e27,transparent);
+  }
+  body .manor-home .room-door:is(:hover,:active):before {
+    background-image:radial-gradient(150px circle at var(--glint-x,50%) var(--glint-y,50%),#ffc47742,transparent),linear-gradient(90deg,#0c0707ed 2%,#100908b0 48%,#0b060718),var(--surface);
+  }
+}
+@media (prefers-reduced-motion:no-preference) {
+  main .chamber-door:is(:hover,:active) {
+    background-image:radial-gradient(170px circle at var(--glint-x) var(--glint-y),#ffd3903b,transparent),linear-gradient(#0005,#000b),var(--door-image);
+  }
+}

@@ -85,30 +85,6 @@ img {
     rgba(5, 5, 5, 0.36);
 }
 
-.map-toggle {
-  position: fixed;
-  z-index: 20;
-  top: clamp(16px, 3vw, 32px);
-  right: clamp(16px, 3vw, 36px);
-  padding: 10px 0;
-  border-bottom: 1px solid rgba(232, 226, 216, 0.32);
-  background: transparent;
-  color: rgba(232, 226, 216, 0.74);
-  cursor: pointer;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 0.68rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  transition: border-color 180ms ease, color 180ms ease;
-}
-
-.map-toggle:hover,
-.map-toggle:focus-visible {
-  border-color: rgba(125, 31, 31, 0.9);
-  color: var(--text);
-  outline: none;
-}
-
 .hero {
   display: grid;
   align-content: center;
@@ -143,9 +119,7 @@ body.is-ready .hero {
 .eyebrow,
 .hero h1,
 .room-number,
-.room-title,
-.map-title,
-.map-link {
+.room-title {
   font-family: Georgia, "Times New Roman", serif;
 }
 
@@ -272,101 +246,6 @@ body.is-ready .room-door:nth-child(4) {
   color: var(--subtext);
   font-size: 0.82rem;
   letter-spacing: 0.08em;
-}
-
-.map-scrim {
-  position: fixed;
-  inset: 0;
-  z-index: 30;
-  background: rgba(0, 0, 0, 0.46);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 260ms ease;
-}
-
-.manor-map {
-  position: fixed;
-  z-index: 40;
-  top: 0;
-  right: 0;
-  display: grid;
-  align-content: start;
-  width: min(360px, 88vw);
-  height: 100svh;
-  padding: clamp(28px, 5vw, 48px);
-  border-left: 1px solid var(--line);
-  background: rgba(5, 5, 5, 0.9);
-  box-shadow: -24px 0 58px rgba(0, 0, 0, 0.44);
-  opacity: 0;
-  pointer-events: none;
-  transform: translateX(18px);
-  transition: opacity 260ms ease, transform 260ms ease;
-}
-
-body.is-map-open .map-scrim,
-body.is-map-open .manor-map {
-  opacity: 1;
-  pointer-events: auto;
-  transform: translateX(0);
-}
-
-.map-close {
-  justify-self: end;
-  width: 38px;
-  height: 38px;
-  border: 1px solid var(--line);
-  background: transparent;
-  color: var(--subtext);
-  cursor: pointer;
-  font-family: Arial, sans-serif;
-  font-size: 1.35rem;
-  line-height: 1;
-  transition: border-color 180ms ease, color 180ms ease;
-}
-
-.map-close:hover,
-.map-close:focus-visible {
-  border-color: rgba(125, 31, 31, 0.78);
-  color: var(--text);
-  outline: none;
-}
-
-.map-title {
-  margin: clamp(46px, 8vh, 72px) 0 26px;
-  color: var(--text);
-  font-size: 0.78rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-}
-
-.map-links {
-  display: grid;
-  border-top: 1px solid var(--line);
-}
-
-.map-link {
-  display: grid;
-  grid-template-columns: 38px 1fr;
-  gap: 14px;
-  padding: 18px 0;
-  border-bottom: 1px solid var(--line);
-  color: rgba(232, 226, 216, 0.82);
-  font-size: 0.82rem;
-  letter-spacing: 0.09em;
-  text-decoration: none;
-  text-transform: uppercase;
-  transition: color 180ms ease, padding-left 180ms ease;
-}
-
-.map-link span:first-child {
-  color: var(--subtext);
-}
-
-.map-link:hover,
-.map-link:focus-visible {
-  color: var(--text);
-  outline: none;
-  padding-left: 8px;
 }
 
 body.is-ready .room-door:nth-child(5) {
@@ -545,11 +424,6 @@ body.is-ready .room-door:nth-child(5) {
     margin-top: 22px;
   }
 
-  .manor-map {
-    width: 100vw;
-    border-left: 0;
-  }
-
   .site-credit {
     bottom: 12px;
     color: rgba(154, 145, 136, 0.62);
@@ -630,8 +504,6 @@ body .manor-home .hero #manor-title{font-size:clamp(46px,8vw,100px);line-height:
 .other-doors{display:flex;justify-content:center;gap:10px 36px;flex-wrap:wrap;margin:26px 0}
 .other-doors a{padding:12px 0;font-size:14px}
 .wing a:is(:focus-visible,:hover){color:#ffdea6;background:#6a2b1f47}
-body .manor-map{z-index:60;display:block;background:#0b0808fa}
-body .map-scrim{z-index:55}
 @media(max-width:700px){
  .manor-home .room-doors{gap:10px}
  .manor-home .room-door{min-height:100px;padding:13px 18px}

@@ -3,18 +3,13 @@ const rooms = window.GireivelRooms;
 const OBSERVATION_STORAGE_KEY = "gireivel.observation.v1";
 
 const roomDoors = document.querySelector("[data-room-doors]");
-const mapLinks = document.querySelector("[data-map-links]");
-const mapToggle = document.querySelector(".map-toggle");
-const mapClose = document.querySelector(".map-close");
-const manorMap = document.querySelector("[data-manor-map]");
-const mapScrim = document.querySelector("[data-map-scrim]");
 const manorScar = document.querySelector("[data-manor-scar]");
 const scarToggle = document.querySelector("[data-scar-toggle]");
 const scarQuestionWrap = document.querySelector("[data-scar-question-wrap]");
 const scarQuestion = document.querySelector("[data-scar-question]");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-let lastFocusedElement = null;
+
 let pointerFrame = null;
 
 function renderRooms() {
@@ -28,14 +23,6 @@ function renderRooms() {
     `).join("");
   }
 
-  if (mapLinks) {
-    mapLinks.innerHTML = rooms.map((room) => `
-      <a class="map-link" href="${room.href}">
-        <span>${room.number}</span>
-        <span>${room.title}</span>
-      </a>
-    `).join("");
-  }
 }
 
 function readObservationScar() {
@@ -63,7 +50,7 @@ function renderObservationScar() {
   if (!manorScar) return;
 
   manorScar.hidden = !scar;
-  manorMap?.classList.toggle("has-scar", Boolean(scar));
+
 
   if (!scar) {
     closeScarQuestion();
@@ -81,28 +68,6 @@ function toggleScarQuestion() {
   scarToggle?.setAttribute("aria-expanded", String(willOpen));
 }
 
-function openMap() {
-  lastFocusedElement = document.activeElement;
-  document.body.classList.add("is-map-open");
-  mapToggle?.setAttribute("aria-expanded", "true");
-  manorMap?.setAttribute("aria-hidden", "false");
-  manorMap.inert = false;
-  document.querySelector('.hero').inert = true;
-  mapClose?.focus();
-}
-
-function closeMap() {
-  if (!document.body.classList.contains("is-map-open")) return;
-
-  document.body.classList.remove("is-map-open");
-  mapToggle?.setAttribute("aria-expanded", "false");
-  manorMap?.setAttribute("aria-hidden", "true");
-  manorMap.inert = true;
-  document.querySelector('.hero').inert = false;
-  closeScarQuestion();
-  lastFocusedElement?.focus();
-}
-
 function setMotionVars(x = 0, y = 0) {
   document.documentElement.style.setProperty("--bg-shift-x", `${x * -7}px`);
   document.documentElement.style.setProperty("--bg-shift-y", `${y * -5}px`);
@@ -111,7 +76,7 @@ function setMotionVars(x = 0, y = 0) {
 }
 
 function handlePointerMove(event) {
-  if (reducedMotion.matches) return;
+  if (reducedMotion.matches || document.body.classList.contains("manor-map-active")) return;
 
   window.cancelAnimationFrame(pointerFrame);
   pointerFrame = window.requestAnimationFrame(() => {
@@ -121,32 +86,21 @@ function handlePointerMove(event) {
   });
 }
 
-manorMap.inert = true;
+
 renderRooms();
+reducedMotion.addEventListener?.("change", () => setMotionVars());
+document.addEventListener("manor:mapclose", closeScarQuestion);
 renderObservationScar();
 
 window.addEventListener("load", () => {
   document.body.classList.add("is-ready");
 });
 
-mapToggle?.addEventListener("click", openMap);
-mapClose?.addEventListener("click", closeMap);
-mapScrim?.addEventListener("click", closeMap);
 scarToggle?.addEventListener("click", toggleScarQuestion);
 window.addEventListener("pointermove", handlePointerMove, { passive: true });
 window.addEventListener("pointerleave", () => setMotionVars());
 window.addEventListener("storage", (event) => {
   if (event.key === OBSERVATION_STORAGE_KEY) renderObservationScar();
-});
-
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") closeMap();
-  if (event.key === 'Tab' && document.body.classList.contains('is-map-open')) {
-    const items = [...manorMap.querySelectorAll('button, a[href]')].filter(el => el.getClientRects().length);
-    const first = items[0], last = items[items.length - 1];
-    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
-    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
-  }
 });
 
 (()=>{

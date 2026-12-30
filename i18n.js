@@ -429,7 +429,7 @@
     ["前回の傷", "Previous Scar"],
     ["架空の言語分析 / 心理診断ではありません", "Fictional language analysis / Not a psychological assessment"],
     ["証言", "Testimony"],
-    ["提出後、回答文は履歴に保存されず、画面にも戻せません。Ctrl / ⌘ + Enter でも提出できます。", "After submission, your answer is neither stored in history nor recoverable on screen. You may also submit with Ctrl / ⌘ + Enter."],
+    ["提出後、回答文は履歴に保存されず、画面にも戻せません。", "After submission, your answer is neither stored in history nor recoverable on screen."],
     ["沈黙を提出する", "Submit Silence"],
     ["この回答を渡す", "Deliver This Answer"],
     ["封印", "Seal"],
@@ -797,7 +797,6 @@
     if (document.querySelector("[data-language-switch]")) return;
     const control = document.createElement("div");
     control.className = "language-switch";
-    if (document.querySelector(".map-toggle")) control.classList.add("language-switch--manor");
     control.dataset.languageSwitch = "";
     control.dataset.i18nIgnore = "";
     control.setAttribute("role", "group");

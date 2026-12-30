@@ -5,6 +5,7 @@ const id=document.body.dataset.inner;
 const main=document.querySelector('main');
 const [_,title,jp,portrait]=InnerRooms.find(r=>r[0]===id);
 const $=s=>document.querySelector(s);
+const keyIcon='<svg viewBox="0 0 50 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M19 12H48M44 12V21H39V16H35V20H31V12M25 9V15M21 9V15"/><circle cx="11" cy="12" r="8"/><path d="M7 12L11 8L15 12L11 16Z"/></svg>';
 const btn=(action,ja,en)=>`<button type="button" data-action="${action}">${D(ja,en)}</button>`;
 const jump=(file,ja,en)=>`<a class="route" href="${file}">${D(ja,en)}　↗</a>`;
 const quote=(ja,en,by=id)=>`<blockquote>${D(ja,en)}<cite>${by} Gireivel</cite></blockquote>`;
@@ -37,7 +38,7 @@ function vel(){
  `<p class="folio">THE WALL　 /　 III</p><h2>${D('私の壁','My wall')}</h2><div id="wall"></div><div id="ghosts"></div><p class="note">${D('選んだ作品と外した跡は、このブラウザにだけ残ります。','Your choices and removed frames stay in this browser.')}</p>${jump('../gallery/#archive','四十三点から選ぶ','Choose from 43 works')}`);
  const render=()=>{
  const selected=M.selection();
- $('#wall').innerHTML=[0,1,2].map(i=>{const w=M.art(selected[i]);return `<figure>${w?`<a href="../gallery/?work=${w.id}#archive"><img src="${w.src}" alt="${w.title}"></a><figcaption>${w.title}</figcaption>${btn('remove'+i,'壁から外す','Take down')}`:`<a class="vacant" href="../gallery/#archive">${['I','II','III'][i]}</a>`}</figure>`}).join('');
+ $('#wall').innerHTML=[0,1,2].map(i=>{const w=M.art(selected[i]);return `<figure>${w?`<a href="../gallery/?work=${w.id}#archive"><img src="${w.src}" alt="${w.title}"></a><figcaption>${w.title}</figcaption>${btn('remove'+i,'壁から外す','Take down')}`:`<a class="vacant" href="../gallery/#archive"><span class="frame-label">${D('作品を選ぶ','Choose a work')}</span>${['I','II','III'][i]}</a>`}</figure>`}).join('');
  const ghosts=M.state.ghosts;
  $('#ghosts').innerHTML=Array.isArray(ghosts)&&ghosts.length?`<p class="folio">PENTIMENTI</p>${ghosts.map(x=>M.art(x)?`<del>${M.art(x).title}</del>`:'').join(' ')}${quote('あれほど長くご覧になったのに。釘は抜かずにおきますよ。','After all that looking. I shall leave the nail in place.')}`:'';
  for(let i=0;i<3;i++) actions['remove'+i]=()=>{M.change(null,selected[i]);render();$('#wall a').focus()};
@@ -48,10 +49,10 @@ function chapel(){
  content('III　／　REZEL',quote('俺が鍵を貴方にお預けしたのはね。貴方が、返しにいらっしゃるからですよ。','I entrusted the key to you for a reason. You would have to come back to return it.'),
  `<p class="folio">VOTUM　 /　 I</p><h2>${D('檻の内の鍵、外の影','The key within, the shadow without')}</h2>
  <div class="cage"><img src="../assets/manor/chapel.webp" alt="Rezel / The key within"><div class="bars"></div></div>
- <div class="lock">${btn('key','⚿　鍵を回す','⚿　Turn the key')}<p aria-live="polite" id="response">${M.state.key?D('昨夜の鍵は合う。内側から、もう一本の閂が掛かっている。','The key still fits. A second bolt has been drawn from within.'):D('鍵は、こちら側に置かれている。','The key has been left on this side.')}</p></div>
+ <div class="lock"><button type="button" data-action="key" aria-pressed="false">${keyIcon}${D('鍵を回す','Turn the key')}</button><p aria-live="polite" id="response">${M.state.key?D('昨夜の鍵は合う。内側から、もう一本の閂が掛かっている。','The key still fits. A second bolt has been drawn from within.'):D('鍵は、こちら側に置かれている。','The key has been left on this side.')}</p></div>
  ${details('I','命令書','The order','「ここで俺を待て」<br>宛名の下に、受領した者の筆跡で時刻が二つ。命じられた時刻と、既に跪いていた時刻。','“Wait for me here.”<br>The recipient wrote down two times. The hour of the order, and the earlier hour at which he had knelt.')}
  ${details('II','返納証','Receipt','鍵　一点。鎖　一条。<br>返納者が署名した欄の名は、所有者。','One key. One chain.<br>The one who returned them signed under “Owner.”')}`,jump('dispute.html','四人の見解を読む','Read the dispute'));
- actions.key=b=>{const open=$('.cage').classList.toggle('unlocked');b.setAttribute('aria-pressed',String(open));M.save({key:true});b.innerHTML=open?D('扉を閉める','Close the gate'):D('⚿　鍵を回す','⚿　Turn the key');
+ actions.key=b=>{const open=$('.cage').classList.toggle('unlocked');b.setAttribute('aria-pressed',String(open));M.save({key:true});b.innerHTML=keyIcon+(open?D('扉を閉める','Close the gate'):D('鍵を回す','Turn the key'));
  $('#response').innerHTML=open?D('扉は開いた。彼は膝をついたまま、貴方が立ち去るのを待っている。<br>「俺が何に従うかまで、貴方がお決めになるのですか？」','The gate swings open. Still kneeling, he waits for you to leave.<br>“Are you to decide even what I choose to obey?”'):D('内側で、閂の落ちる音がした。','A bolt drops on the other side.')};
 }
 
@@ -86,13 +87,13 @@ const cases=[
 ];
 function desk(){
  content('IV　／　LACREVEX',quote('俺の発言も置いてあります。ええ、刃物はそちらです。','My statements are here too. Yes, the blade is on your side.'),
- `<h2>${D('解剖する発言を選ぶ','Choose a statement')}</h2><div class="names">${names.map((n,i)=>btn('case'+i,n,n)).join('')}</div><div id="case" aria-live="polite"></div>
+ `<h2>${D('解剖台の上の四つの発言','Four statements on the table')}</h2><div class="names">${names.map((n,i)=>btn('case'+i,n,n)).join('')}</div><div id="case" aria-live="polite"></div>
  <figure class="vial"><img src="${M.art('lacrevex-09').src}" alt="Small Vial"></figure>`,jump('dispute.html','議場へ','The dispute'));
  function expose(i){
  const [line,fact,premise,reply,cut]=cases[i];
  document.querySelectorAll('.names button').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
  $('#case').innerHTML=`${quote(...line,names[i])}<p class="folio">01　 /　 ${D('明示された事実','Stated fact')}</p><p>${D(...fact)}</p>
- <label><input type="checkbox" checked>${D('隠された前提を採用する','Accept the hidden premise')}</label><p>${D(...premise)}</p><div id="cut"></div>
+ <label><input type="checkbox" checked>${D('隠された前提','Hidden premise')}</label><p>${D(...premise)}</p><div id="cut"></div>
  ${details('03','価値判断と嗜好','Value and appetite',...[
  ['全員の一致が好ましいと決めたのは街です。俺は、一人だけ出ていく方が好みですが。','The city prizes unanimity. I prefer one departure.'],
  ['俺は、誰も買えなかったという札をつけて売りたい。','I would sell it with a plaque saying nobody could buy it.'],
@@ -150,7 +151,7 @@ function cinema(){
        play.disabled=false;
        status.innerHTML=D('読み込みに失敗しました。もう一度お試しください。','Unable to load the film. Please try again.');
      }else if(err.name==='NotAllowedError'){
-       status.innerHTML=D('画面の再生ボタンを押してください。','Press play on the video to begin.');
+       status.textContent='';
      }else if(err.name!=='AbortError'){
        status.innerHTML=D('映像を再生できませんでした。','Video playback is unavailable.');
      }
@@ -172,7 +173,7 @@ function echo(){
  <p role="status" id="playing"></p>${btn('stop','停止','Stop')} ${btn('hush','無音室に入る','Enter silence')}
  <dialog id="quiet" aria-label="Silence">${btn('leave','戻る','Return')}</dialog>`,jump('../sound/','四つの音室','Four chambers'));
  let audio, timer;
- actions.stop=()=>{clearTimeout(timer);audio?.close();audio=null;$('#playing').textContent=''};
+ actions.stop=()=>{document.querySelectorAll('.pages [data-action^="play"]').forEach(b=>b.setAttribute('aria-pressed','false'));clearTimeout(timer);audio?.close();audio=null;$('#playing').textContent=''};
  actions.hush=()=>{actions.stop();$('#quiet').showModal()};actions.leave=()=>$('#quiet').close();
  window.addEventListener('pagehide',actions.stop);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)actions.stop()});
@@ -182,6 +183,7 @@ function echo(){
    try{
     const ctx=new (window.AudioContext||window.webkitAudioContext)();audio=ctx;
     await ctx.resume();if(ctx!==audio)return;
+    document.querySelector('[data-action=play'+i+']').setAttribute('aria-pressed','true');
     $('#playing').innerHTML=D(ja,en);
     const buffer=ctx.createBuffer(1,ctx.sampleRate*4,ctx.sampleRate);
     const noise=buffer.getChannelData(0);
