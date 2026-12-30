@@ -52,3 +52,50 @@ test('language switching translates instructions but preserves original records 
     assert.equal(dynamic.textContent, '24件を表示 · 続く記録があります');
   } finally { await new Promise(resolve => w.setTimeout(resolve, 0)); w.close(); }
 });
+
+test('the inner wing links to eight real rooms and retains the canonical six', async () => {
+  const dom=setup('index.html'), w=dom.window;
+  try {
+    assert.equal(w.InnerRooms.length,8);
+    assert.equal(w.document.querySelectorAll('.inner-links a').length,8);
+    for(const [id] of w.InnerRooms) assert.ok(fs.existsSync(path.join(root,'inner',id+'.html')));
+  } finally {await new Promise(resolve=>setImmediate(resolve)); w.close();}
+});
+test('Vel requires explicit replacement and keeps a trace of the removed work',async()=>{
+  const dom=setup('gallery/index.html'), w=dom.window;
+  try {
+    w.eval(fs.readFileSync(path.join(root,'works.js'),'utf8'));
+    const ids=w.ManorArt.slice(0,4).map(x=>x.id);
+    assert.equal(w.ManorArt.length,43);
+    for(const id of ids.slice(0,3))assert.ok(w.Manor.change(id));
+    assert.equal(w.Manor.change(ids[3]),false);
+    assert.ok(w.Manor.change(ids[3],ids[1]));
+    assert.deepEqual(Array.from(w.Manor.selection()),[ids[0],ids[3],ids[2]]);
+    assert.equal(w.Manor.state.ghosts[0],ids[1]);
+  } finally {await new Promise(resolve=>setImmediate(resolve)); w.close();}
+});
+test('silence has no score and a challenged assumption can be withdrawn',async()=>{
+  const dom=setup('observation-chamber/index.html'), w=dom.window;
+  try{
+    w.scrollTo=()=>{}; w.requestAnimationFrame=callback=>callback(0);
+    w.eval(fs.readFileSync(path.join(root,'observation-chamber/script.js'),'utf8')+`
+      silenceCount=4;
+      window.silentRecord=createRecord();
+      silenceCount=0;
+      totalCharacters=80;
+      evidence=0;
+      window.thinRecord=createRecord();
+      evidence=4;
+      document.querySelector('#wrong-premise').checked=true;
+      window.objection=createCounterRecord('words never to be stored', 'reading', createRecord());
+    `);
+    assert.equal(w.silentRecord.kind,'silent');
+    assert.equal(w.thinRecord.kind,'thin');
+    for(const result of [w.silentRecord,w.thinRecord]){
+      assert.equal(result.dominantTrace,null);
+      assert.ok(Object.values(result.traces).every(v=>v===0));
+    }
+    assert.equal(w.objection.pattern,'withdrawn');
+    assert.ok(!JSON.stringify(w.objection).includes('words never to be stored'));
+  } finally {await new Promise(resolve=>setImmediate(resolve)); w.close();}
+});

@@ -931,3 +931,10 @@ body[data-manor-room="image-corridor"] :is(.corridor-stage, .zero-layer, .exit).
     animation-duration: 0.01ms !important;
   }
 }
+
+.inscription summary{cursor:pointer;color:#dbc4a2;font-size:1.2rem;padding:12px 0;line-height:1.6}
+.inscription details summary{font-size:.89rem;border-top:1px solid #78645255;margin-top:18px}
+.inscription details p{margin:0;line-height:1.9}
+.inscription .observation-text{margin:0;font-size:17px}
+@media(min-width:901px){.inscription{max-height:66svh;overflow-y:auto;scrollbar-width:thin}}
+.image-modal{overflow:auto}

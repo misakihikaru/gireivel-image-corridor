@@ -138,3 +138,35 @@
   scan(document.body);
   new MutationObserver(records => records.forEach(record => record.addedNodes.forEach(scan))).observe(document.querySelector('main') || document.body, { childList: true, subtree: true });
 })();
+
+// Keep the original six public thresholds. The inner wing has its own index.
+(()=>{
+ const M=window.Manor;
+ const base=new URL('.',document.currentScript.src);
+ const section=window.GireivelRooms.find(r=>location.pathname.startsWith(new URL(r.href,base).pathname));
+ const inner=document.body.dataset.inner;
+ if(section||inner) M.inc('visits',inner||section.id);
+ const root=document.querySelector('.manor-navigation nav, .map-links');
+ const links=document.createElement('section');
+ links.className='inner-links';links.dataset.i18nIgnore='';
+ links.innerHTML='<p>INNER WING</p>'+window.InnerRooms.map(([id,title,jp],i)=>`<a href="${new URL(M.link(id,'./'),base).href}" ${inner===id?'aria-current="page"':''}><span>${['I','II','III','IV','V','VI','VII','VIII'][i]}</span><span>${M.dual(jp,title)}</span></a>`).join('');
+ root?.after(links);
+ function mark(){
+  document.querySelectorAll('[data-room-id]').forEach(el=>el.classList.toggle('scarred',!!M.state.visits?.[el.dataset.roomId]));
+  const old=document.querySelector('.inner-scar');old?.remove();
+  const q=M.read('gireivel.observation.v1').last?.appeal?.question;
+  if(!document.querySelector('.manor-scar')&&typeof q==='string'){
+   const a=document.createElement('a');a.className='inner-scar';a.href=new URL('./observation-chamber/',base);
+   a.innerHTML=M.dual('第二記録の傷　↗','Counter-record ↗');links.before(a);
+  }
+ }
+ mark(); window.addEventListener('manor:sync',mark);
+ document.querySelector('.manor-map-button')?.addEventListener('click',mark);
+ if(section?.id==='traces'){
+  const seen=Date.parse(M.state.lastReading||'');
+  const markNew=()=>document.querySelectorAll('.entry time[datetime]').forEach(el=>el.classList.toggle('fresh-trace',Date.parse(el.dateTime)>seen));
+  new MutationObserver(markNew).observe(document.querySelector('main'),{childList:true,subtree:true});
+  markNew();
+  window.addEventListener('pagehide',()=>{if(document.querySelector('.entry time'))M.save({lastReading:new Date().toISOString()})});
+ }
+})();

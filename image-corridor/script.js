@@ -101,6 +101,24 @@ function createTagMarkup(tags) {
   return tags.map((tag) => `<span>${tag}</span>`).join("");
 }
 
+const marginalia=[
+ ['終わりの花','A Flower at the End','Rezel','その花に、水を遣う者がまだおります。','There is still someone who waters it.'],
+ ['呼吸の標本','A Breath Under Glass','Chronoa','おや。片付けたあとの、あの広い机も好きですよ。','Oh, I like the wide, clear desk afterwards, too.'],
+ ['退役した心臓','A Heart Relieved of Duty','Vel','動かないから、ようやく指を添えられる。','Now that it’s still, I can finally touch it.'],
+ ['献花の距離','An Offering, Seen from Here','Lacrevex','誰の足元から測ったんです？','Whose feet did you measure from?'],
+ ['骨の温室','A Greenhouse of Bones','Vel','俺は百合のほうを見ていたんですよ。あの、一輪だけ俯いているのを。','I was looking at the lilies. The one with its head bowed.'],
+ ['傾いた正常','Normal, at an Angle','Rezel','糸の一本が、俺の袖に引っかかりました。','One thread caught on my sleeve.'],
+ ['瓶の向こう','Beyond the Glass','Lacrevex','瓶の内側から測り直しましょうか。','Shall we measure again from inside the jar?'],
+ ['先に着いた影','The Shadow Arrived First','Chronoa','では俺は、少し遅れて参りましょう。','Then I shall arrive a little late.'],
+ ['鏡の帰路','The Way Back Through Glass','Vel','振り返らずとも結構。もう少し、ここにいらして。','No need to turn around. Stay a little longer.']
+];
+function caption(observation) {
+ const [ja,en,by,a,b]=marginalia[Number(observation.id)-1],D=Manor.dual;
+ return `<details class="inscription"><summary>${D(ja,en)}</summary>
+ <p class="observation-text">${observation.text}</p>
+ <div class="tags">${createTagMarkup(observation.tags)}</div>
+ <details><summary>${D('もうひとつの視線','Another gaze')}　/　${by}</summary><p>${D(a,b)}</p></details></details>`;
+}
 function renderObservations() {
   if (corridorTrack) {
     corridorTrack.innerHTML = observations.map((observation) => `
@@ -115,8 +133,7 @@ function renderObservations() {
         </button>
         <div class="art-caption">
           <p class="art-number" data-i18n-ignore>Observation ${observation.id}</p>
-          <p class="observation-text">${observation.text}</p>
-          <div class="tags">${createTagMarkup(observation.tags)}</div>
+          ${caption(observation)}
         </div>
       </article>
     `).join("");
@@ -254,7 +271,8 @@ function openModal(id) {
   modalImage.src = observation.image;
   modalImage.alt = observation.alt;
   modalNumber.textContent = `Observation ${observation.id}`;
-  modalText.textContent = observation.text;
+  Manor.inc("views","observation-"+id);
+  modalText.innerHTML = caption(observation);
   window.GireivelI18n?.refresh(modal);
   modal.showModal();
   document.body.classList.add("is-modal-open");
@@ -319,14 +337,6 @@ worldReturnButton?.addEventListener("click", () => {
 
 modalClose?.addEventListener("click", closeModal);
 modal?.addEventListener("close", restoreModalFocus);
-modal?.addEventListener("keydown", event => {
-  // The close button is the only control in this image viewer.
-  if (event.key === "Tab") {
-    event.preventDefault();
-    modalClose.focus({ preventScroll: true });
-  }
-});
-
 modal?.addEventListener("click", (event) => {
   if (event.target === modal) closeModal();
 });

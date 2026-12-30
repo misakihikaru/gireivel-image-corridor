@@ -26,10 +26,10 @@
     <title>OBSERVATION CHAMBER | GIREIVEL</title>
     <link rel="canonical" href="https://gireivel.com/observation-chamber/">
     <link rel="icon" href="../assets/images/gireivel-emblem.jpg">
-    <link rel="stylesheet" href="styles.css?v=counter-observation-1">
-    <link rel="stylesheet" href="../i18n.css?v=2">
-  <link rel="stylesheet" href="../manor.css?v=1">
-  <script src="../manor-rooms.js?v=1"></script>
+    <link rel="stylesheet" href="styles.css?v=wing1">
+    <link rel="stylesheet" href="../i18n.css?v=wing1">
+  <link rel="stylesheet" href="../manor.css?v=wing1">
+  <script src="../manor-rooms.js?v=wing1"></script>
   </head>
   <body class="is-loading" data-state="threshold">
     <a class="skip-link" href="#chamber-main">観測室の本文へ移動</a>
@@ -294,6 +294,8 @@
               <p class="verdict-kicker" data-result-kicker>Selected Observer</p>
               <h2 id="record-title" tabindex="-1" data-result-title>観測記録</h2>
               <div class="verdict-copy">
+                <p id="basis" class="answer-note"></p>
+                <p id="write-failed" role="alert" hidden>このブラウザには保存できません。</p>
                 <p data-result-opening></p>
                 <p data-result-reading></p>
                 <p class="verdict-final" data-result-closing></p>
@@ -340,8 +342,7 @@
                 <p class="section-label">Counter-Observation / Right of Refusal</p>
                 <h3 id="counter-title">観測に、異議を申し立てる。</h3>
                 <p>
-                  誤っている前提を一つ選び、理由を記してください。
-                  結果への反発もまた、結果とは別の構造を残します。
+                  観測者が誤った箇所を一つ選び、理由を記してください。
                 </p>
               </div>
               <button class="counter-open" type="button" data-open-counter>
@@ -354,7 +355,7 @@
               <fieldset>
                 <legend>どの層の前提が誤っていますか。</legend>
                 <p class="counter-instruction">
-                  正誤の採点はしません。貴方がどこを拒み、代わりに何を置いたかだけを観測します。
+                  異議だけを自白の証拠にはしません。前提の誤りを指摘された箇所は撤回します。
                 </p>
 
                 <div class="counter-targets">
@@ -381,6 +382,7 @@
                   </label>
                 </div>
 
+                <label class="premise"><input type="checkbox" id="wrong-premise"> 観測者が、私の述べていない前提を置いた。</label>
                 <label class="answer-label" for="counter-answer">
                   <span>Counter Testimony</span>
                   <span><b data-counter-character-count>0</b> / 240</span>
@@ -402,7 +404,7 @@
                   <span class="answer-corner corner-br" aria-hidden="true"></span>
                 </div>
                 <p class="answer-note" id="counter-note">
-                  反証文は第二記録の生成後に破棄されます。端末へ残るのは、移動した前提と未解決の問いだけです。
+                  反証の原文は破棄します。選んだ箇所と応答の記録だけが残ります。
                 </p>
                 <p class="answer-error" id="counter-error" role="alert" data-counter-error></p>
 
@@ -420,7 +422,7 @@
               <header>
                 <div>
                   <p class="section-label">Second Record / Fracture Retained</p>
-                  <h3>異議は、第二の自白になる。</h3>
+                  <h3 id="revision-status">異議の記録</h3>
                 </div>
                 <p class="counter-record-id" data-counter-record-id>GVL-0000-000-R</p>
               </header>
@@ -484,9 +486,9 @@
       </p>
     </noscript>
 
-    <script src="../i18n.js?v=3"></script>
-    <script src="script.js?v=counter-observation-1"></script>
+    <script src="../i18n.js?v=wing1"></script>
+    <script src="script.js?v=wing1"></script>
     <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4ce3740bf8014bc4b2ed649eee98436a"}'></script><!-- End Cloudflare Web Analytics -->
-  <script src="../manor.js?v=1"></script>
+  <script src="../manor.js?v=wing1"></script>
   </body>
 </html>

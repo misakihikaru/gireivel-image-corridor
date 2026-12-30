@@ -148,3 +148,35 @@ document.addEventListener("keydown", (event) => {
     else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
   }
 });
+
+(()=>{
+ const M=window.Manor;
+ const lines=[
+ ['美しいと思えるうちに。','While you still find it beautiful.','images/observation-05.jpg'],
+ ['音が止まってから、お入りください。','Enter when the sound has ceased.','images/observation-02.jpg'],
+ ['毒が、顔を持ちました。','The poison has a face.','gallery/chronoa/chronoa-01.jpg'],
+ ['今度は、貴方の番です。','Your turn.','images/observation-08.jpg'],
+ ['正しい判断を、どうぞ。','Do make the right decision.','gallery/chronoa/chronoa-11.jpg'],
+ ['残したもの。残さなかったもの。','What we kept. What we withheld.','gallery/vel/vel-05.jpg']
+ ];
+ const h=document.querySelector('.hero'), eye=h.querySelector('img');
+ const aura=document.createElement('div'); aura.className='door-aura';h.before(aura);
+ const frame=document.createElement('div');frame.className='eyeframe';eye.before(frame);frame.append(eye);
+ const intro=document.createElement('p');intro.className='visiting';
+ const count=M.inc('visits','manor');
+ intro.innerHTML=count>1?M.dual('前と同じ扉を、お選びになりますか。','The same door again?'):M.dual('どこからご覧になりますか。','Where would you like to begin?');
+ roomDoors.before(intro);
+ roomDoors.querySelectorAll('a').forEach((a,i)=>{
+   const [ja,en,img]=lines[i];
+   a.querySelector('.room-jp').innerHTML=M.dual(ja,en);
+   a.style.setProperty('--surface',`url("./assets/${img}")`);
+   const reveal=()=>{aura.style.backgroundImage=`url("./assets/${img}")`;aura.classList.add('show')};
+   for(const event of ['pointerenter','focus']) a.addEventListener(event,reveal);
+   for(const event of ['pointerleave','blur']) a.addEventListener(event,()=>aura.classList.remove('show'));
+ });
+ h.insertAdjacentHTML('beforeend',`<section class="wing" data-i18n-ignore><h2>INNER WING</h2>
+ <nav class="portraits">${InnerRooms.slice(0,4).map(([id,title,jp],i)=>`<a href="${M.link(id,'./')}"><img loading="lazy" src="./sound/assets/door-${id==='vel'?'vells':id}.jpg" alt=""><strong>${id}</strong><small>${M.dual(jp,title)}</small></a>`).join('')}</nav>
+ <nav class="other-doors">${InnerRooms.slice(4).map(([id,title,jp])=>`<a href="${M.link(id,'./')}">${M.dual(jp,title)}　↗</a>`).join('')}</nav></section>`);
+ document.body.classList.add('is-ready');
+ window.addEventListener('pageshow',renderObservationScar);
+})();

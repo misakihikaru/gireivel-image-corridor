@@ -106,12 +106,12 @@ function renderTrack(track, index) {
   return `
     <article class="sound-track">
       <div class="sound-track-header">
-        <h3>${escapeHtml(track.title)}</h3>
+        <h3 data-i18n-ignore>${escapeHtml(track.title)}</h3>
         <span class="track-count">Track ${String(index + 1).padStart(2, "0")}</span>
       </div>
       <p class="track-impression">${escapeHtml(track.impression)}</p>
       <div class="video-frame">
-        <iframe
+        <iframe data-i18n-ignore
           src="${escapeHtml(track.youtube)}"
           title="${escapeHtml(track.title)}"
           loading="lazy"
@@ -121,6 +121,7 @@ function renderTrack(track, index) {
       </div>
       <p class="track-observation">${escapeHtml(track.observation)}</p>
       <div class="tag-list">${renderTags(track.tags)}</div>
+      ${track.title==="Gireivel-The Crimson Mask"?songbook():''}
     </article>
   `;
 }
@@ -173,3 +174,70 @@ scrollButtons.forEach((button) => {
 if (chamberRoom) {
   renderChamberPage(document.body.dataset.chamber);
 }
+
+function songbook(){
+ const original="“…Hey, who decreed what’s ‘right’?\nTo me — that’s just another collar.”\n\n⸻\n\n(Verse I)\nPale, sanctimonious voices scrape my throat\n“For someone else,” you say — laughable, rot.\nYour self‑satisfied armor of piety\nI’ll claw away — every lie, every spot.\n\nYou don’t really guard a damn thing,\nSo don’t wear virtue like some throne.\nI’ll tear apart that “mission” you cling to —\nFeed me your heart, bone and bone.\n\n⸻\n\n(Pre‑Chorus)\nLet me chew on your righteous creed —\nGrind it down, savor every crack.\nDid you live for someone else?\nThen let that someone kill you back.\nWith my own hands, I’ll rend and teach\nThe taste of what’s right you lack.\n\n⸻\n\n(Chorus)\nDon’t plead with syruped, flattering lips —\nThinking “kindness” will set you free?\nI speak in pain; I speak in truth —\nRip that sweet tongue from your plea.\n\nMorals, ethics, hah —\nAll sedation by another name.\nIf you’d rather sleep through life, then\nOpen your eyes — and die the same.\n\n⸻\n\n(Bridge)\nLet me gnaw on battered love —\nPuke that falsified affection out.\nServed all of someone’s hollow hopes?\nLaugh upon their grave, no doubt.\nMy venom strips your precious guise —\nShow me the face beneath your doubt.\n\n⸻\n\n(Interlude (Spoken))\nIf you’ve got time to conjure excuses,\nThen fall upon my blade —\nLose your tongue before it lies again.\n\n⸻\n\n(Verse II)\nIf your mask was forged to hide your weakness,\nYou don’t need it anymore.\nStop that victim’s masquerade —\nClaim what you’ve been starving for.\n\n⸻\n\n(Final Chorus)\nLet me chew on this world itself —\nShred its skin, and taste its blood.\nOn wounds bound by false righteousness,\nI’ll teach pleasure, thick and understood.\nLaugh! Go mad! Be crushed with pride —\nThis — is my honesty, undenied.\n";
+ const ja=`「……なあ、誰が『正しい』と決めた？
+俺に言わせれば、それも首輪のひとつだ」
+
+Ⅰ
+青白い、聖人面の声が喉を擦る
+「誰かのため」だと？　嗤わせる、腐りきってる
+独りよがりの信心で固めたその鎧を
+嘘も染みも残らず掻き剝がしてやる
+
+お前は何ひとつ守っちゃいない
+美徳の上に王様みたいに座るなよ
+しがみついたその「使命」を引き裂いて
+心臓を寄越せ、骨の髄まで
+
+お前の正義を噛ませろ
+すり潰し、ひびの一筋まで味わってやる
+誰かのために生きたのか？
+なら、そいつの手で殺してもらえ
+この手で引き裂き、教えてやる
+お前の知らない、正しさの味を
+
+甘い媚び声で縋るな
+「優しさ」で自由になれると思ったか？
+俺の言葉は痛みだ、真実だ
+懇願するその甘い舌を引き抜け
+
+道徳、倫理、はっ
+名を変えただけの鎮静剤だ
+眠ったまま生きたいなら
+目を開けて、そのまま死ね
+
+傷だらけの愛を齧らせろ
+偽りの情を吐き出せ
+誰かの空っぽな望みに尽くしたか？
+なら、そいつの墓の上で嗤え
+俺の毒がお前の大事な仮面を剝ぐ
+迷いの下の顔を見せろ
+
+言い訳を思いつく暇があるなら
+俺の刃に身を投げろ
+また嘘をつく前に舌を失え
+
+Ⅱ
+弱さを隠すために仕立てた仮面なら
+もう用はないだろう
+被害者の仮装はやめろ
+飢えるほど欲しかったものを奪え
+
+この世界ごと噛ませろ
+皮を裂き、血を味わおう
+偽りの正義で縛られた傷に
+濃く、嫌というほど快楽を教えてやる
+嗤え！　狂え！　誇らかに潰れろ
+これが、紛れもない俺の本音だ`;
+ return `<div class="songbook" data-i18n-ignore>
+ <p>${Manor.dual('別紙　／　Suno 公開稿・日本語訳は本館による意訳','Insert　/　Public Suno text with a Japanese adaptation by the Manor')}　<a href="https://suno.com/song/7dd091ee-ae5d-45b4-ad46-87125d5d2326">🕷The crimson mask　↗</a></p>
+ <details><summary class="manor-act">Lyrics　/　EN</summary><p lang="en">${escapeHtml(original)}</p></details>
+ <details><summary class="manor-act">歌詞　/　日本語訳</summary><p lang="ja">${escapeHtml(ja)}</p></details></div>`;
+}
+const annex=document.createElement('section');
+annex.className='annex';
+annex.innerHTML=`<a class="manor-act" href="../inner/echo.html">${Manor.dual('音の標本と無音室','Sound studies & silence')}　↗</a>
+ <a class="manor-act" href="../inner/cinema.html">${Manor.dual('上映室','Screening room')}　↗</a>`;
+document.querySelector('main footer')?.before(annex);

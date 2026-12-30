@@ -86,7 +86,7 @@ const server = http.createServer((req, res) => {
           await page.waitForFunction(() => document.querySelector('[data-modal]').open);
           await page.locator('[data-modal-image]').evaluate(img => img.decode());
           await page.keyboard.press('Tab');
-          assert.equal(await page.evaluate(() => document.activeElement.closest('dialog') !== null), true);
+          assert.equal(await page.evaluate(() => document.activeElement.matches('dialog .inscription > summary')), true);
           await page.keyboard.press('Shift+Tab');
           assert.equal(await page.evaluate(() => document.activeElement.hasAttribute('data-modal-close')), true);
           if ([390,1440].includes(width)) await shot(`${width}-${lang}-expanded`);
@@ -97,10 +97,14 @@ const server = http.createServer((req, res) => {
           assert.equal(await trigger.evaluate(el => el === document.activeElement), true);
           assert.ok(Math.abs(await page.evaluate(() => scrollY) - before) < 2);
           await page.keyboard.press('Tab');
+          assert.equal(await page.evaluate(() => document.activeElement.matches('.art-caption summary')), true);
+          await page.keyboard.press('Tab');
           await page.waitForTimeout(150);
           assert.equal(await page.evaluate(() => document.activeElement.dataset.openObservation), '05');
           const focused = await page.locator('[data-open-observation="05"]').first().boundingBox();
           assert.ok(focused.x >= -1 && focused.x + focused.width <= width + 1, JSON.stringify(focused));
+          await page.keyboard.press('Shift+Tab');
+          assert.equal(await page.evaluate(() => document.activeElement.matches('.art-caption summary')), true);
           await page.keyboard.press('Shift+Tab');
           assert.equal(await page.evaluate(() => document.activeElement.dataset.openObservation), '04');
         }

@@ -18,7 +18,12 @@ function card(record,detail=false){
   if(record.publicNote){const note=element('div','intention');note.append(element('small','',record.medium==='image'?'画に添えて':'記録に添えて'),source('p','',record.publicNote,record.sourceLanguage));if(record.publicNoteJa)note.append(translation(record.publicNoteJa));body.append(note);}
   const links=element('div','entry-links'),local=element('a','','この記録を開く'),x=element('a','','Xで見る ↗');
   local.href=entryURL(record.id);local.onclick=e=>{e.preventDefault();openRecord(record);};x.href=`https://x.com/gireivelaest/status/${record.id}`;x.target='_blank';x.rel='noopener noreferrer';
-  if(!detail)links.append(local);else{const permalink=element('a','','この記録へのリンク');permalink.href=entryURL(record.id);links.append(permalink);}if(record.medium!=='hold')links.append(x);body.append(links);article.append(meta,body);return article;
+  if(!detail)links.append(local);else{const permalink=element('a','','この記録へのリンク');permalink.href=entryURL(record.id);links.append(permalink);}if(record.medium!=='hold')links.append(x);if(detail && Object.hasOwn(names,record.persona)){
+    const door=element('a','',names[record.persona]+' ↗');
+    door.href='../inner/'+record.persona+'.html';
+    links.append(door);
+  }
+  body.append(links);article.append(meta,body);return article;
 }
 function openRecord(record,update=true){lastFocus=document.activeElement;$('#record-content').replaceChildren(card(record,true));$('#record-title').textContent=`${names[record.persona]}の記録`;if(update)history.pushState(null,'',entryURL(record.id));if(!dialog.open)dialog.showModal();$('#close-dialog').focus();}
 function closeRecord(){dialog.close();const u=new URL(location.href);u.searchParams.delete('entry');history.replaceState(null,'',u);lastFocus?.focus();}

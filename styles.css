@@ -595,3 +595,50 @@ body.is-ready .room-door:nth-child(5) {
     filter: brightness(1.04);
   }
 }
+
+/* Frontispiece */
+.manor-home .hero{width:min(1140px,92vw);padding-top:clamp(72px,9vh,102px);align-content:start}
+.manor-home .background{background-image:url(assets/manor/corridor.webp);background-position:center 38%}
+.manor-home .overlay{background:radial-gradient(ellipse at 50% 34%,#1a090247 8%,#10060873 45%,#080506df 90%),linear-gradient(#08050855,#0b04051c 31%,#090508e8 97%)}
+.door-aura{position:fixed;inset:0;z-index:-1;background:center 38%/cover;opacity:0;transition:opacity .6s;pointer-events:none;mask-image:radial-gradient(ellipse,black,transparent 75%)}
+.door-aura.show{opacity:.34}
+.eyeframe{position:relative;isolation:isolate}
+.eyeframe:before,.eyeframe:after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px solid #c68a4d70}
+.eyeframe:after{inset:41% 45% 49%;border:0;background:#ff3c25;filter:blur(3px);box-shadow:0 0 12px 3px #af1218;mix-blend-mode:screen;animation:gaze 17s infinite}
+@keyframes gaze{0%,61%,74%,100%{translate:0;opacity:.32}63%,66%{translate:-6px;opacity:.65}69%,72%{translate:6px;opacity:.7}}
+.manor-home .emblem{width:clamp(90px,14vh,145px)}
+.manor-home .eyebrow{font-size:clamp(15px,1.65vw,24px);letter-spacing:.56em;color:#f1d3a1;margin:28px 0 8px;text-shadow:0 2px 12px black}
+body .manor-home .hero #manor-title{font-size:clamp(46px,8vw,100px);line-height:1.05;letter-spacing:.095em;text-indent:.095em;text-shadow:0 3px 24px #090100}
+.visiting{color:#f4ddbf;font-size:15px;letter-spacing:.1em;margin:22px 0 0;text-shadow:0 1px 5px black}
+.manor-home .room-doors{margin-top:clamp(32px,6vh,65px);width:100%;gap:16px}
+.manor-home .room-door{isolation:isolate;min-height:144px;padding:20px 23px;border-color:#e0bb7b61;background:#0c0707;overflow:hidden}
+.manor-home .room-door:before{z-index:-1;inset:0;border:0;background:linear-gradient(90deg,#0c0707ed 2%,#100908b0 48%,#0b060718),linear-gradient(0deg,#0b0506be,transparent 65%),var(--surface) right 36%/cover;opacity:.78;transition:.55s}
+.manor-home .room-door:is(:focus-visible,:hover){border-color:#d6ac71;outline:1px solid #d6ac71;outline-offset:2px}
+.manor-home .room-door:is(:focus-visible,:hover):before{opacity:1;transform:scale(1.04)}
+.manor-home .room-number{color:#e3b883;letter-spacing:.2em}
+.scarred .room-number:after{content:" ╱ ";color:#cb5046}
+.manor-home .room-title{color:#fff5e3;font-size:clamp(16px,1.5vw,22px);letter-spacing:.035em;margin-top:24px}
+.manor-home .room-jp{color:#e2d2bf;line-height:1.6;font-size:14px}
+.wing{margin:76px 0 0;width:100%;border-top:1px solid #d7b1795c}
+.wing h2{font:normal 15px Georgia,serif;letter-spacing:.32em;color:#e2bc85;margin:36px 0 24px}
+.wing a{text-decoration:none}
+.portraits{display:grid;grid-template-columns:repeat(4,1fr);background:#070505e6;border-block:1px solid #c394595c}
+.portraits a{display:grid;justify-items:center;gap:9px;padding:20px 2px 28px;align-content:start}
+.portraits img{width:min(142px,90%);aspect-ratio:1;object-fit:cover;mix-blend-mode:screen;border-radius:50%}
+.portraits strong{font:20px Georgia,serif;letter-spacing:.07em;text-transform:capitalize}
+.portraits small{font-size:13px;line-height:1.6;color:#ccbda7}
+.other-doors{display:flex;justify-content:center;gap:10px 36px;flex-wrap:wrap;margin:26px 0}
+.other-doors a{padding:12px 0;font-size:14px}
+.wing a:is(:focus-visible,:hover){color:#ffdea6;background:#6a2b1f47}
+body .manor-map{z-index:60;display:block;background:#0b0808fa}
+body .map-scrim{z-index:55}
+@media(max-width:700px){
+ .manor-home .room-doors{gap:10px}
+ .manor-home .room-door{min-height:100px;padding:13px 18px}
+ .manor-home .room-title{margin-top:10px}
+ .manor-home .room-jp{font-size:13px;margin-top:4px}
+ .portraits{grid-template-columns:1fr 1fr}
+ .portraits strong{font-size:17px}
+ .other-doors{justify-content:space-around;gap:4px 12px}
+ .wing{margin-top:36px}
+}

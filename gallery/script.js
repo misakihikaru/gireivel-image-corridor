@@ -63,32 +63,12 @@ const categories = [
   {
     id: "gireivel",
     label: "Gireivel",
-    description: "Reserved for four-body works",
+    description: "Sealed",
     disabled: true
   }
 ];
 
-const works = [
-  ...rangeWorks("chronoa", "Chronoa", 19, [
-    "Mirror Reach", "Ritual Circle", "Reverence Scene", "Black Eclipse", "Dominion World",
-    "Hourglass Throne", "Reverence / Revulsion", "White Rite", "Stitching Lesson", "Soft Procedure",
-    "Happiness Market", "Winter Offering", "Quiet Procedure", "Knife Dance", "Cracked Mouth",
-    "Name Wings", "Curtain Kneel", "Black Shirt Portrait", "Street Laugh"
-  ]),
-  ...rangeWorks("rezel", "Rezel", 8, [
-    "Caged Angel", "Open Core", "Chained Devotion", "Winged Offering",
-    "Bloodied Chain", "Violet Vessel", "Devotion Close", "Haloed Bond"
-  ]),
-  ...rangeWorks("vel", "Vel", 7, [
-    "Silence", "Rose Throne", "Red Glass", "Heart Trophy",
-    "Reader", "Candle Knife", "Balcony Rite"
-  ]),
-  ...rangeWorks("lacrevex", "Lacrevex", 9, [
-    "Threaded Chamber", "Locked Mask", "Skull Laugh", "Green Draught", "Broken Virtues",
-    "Chair of Faces", "Court of Strings", "Spider Threads", "Small Vial"
-  ], "lacreveks")
-];
-
+const works = window.ManorArt;
 const lineageGrid = document.querySelector("[data-lineage-grid]");
 const lineageLedger = document.querySelector("[data-lineage-ledger]");
 const galleryGrid = document.querySelector("[data-gallery-grid]");
@@ -110,24 +90,19 @@ let visibleWorks = [...works];
 let activeIndex = 0;
 let lastFocusedElement = null;
 
-function rangeWorks(category, categoryName, count, titles, assetCategory = category) {
-  return Array.from({ length: count }, (_, index) => {
-    const number = String(index + 1).padStart(2, "0");
-    return {
-      id: `${category}-${number}`,
-      category,
-      categoryName,
-      title: titles[index] ?? `${categoryName} ${number}`,
-      src: `../assets/gallery/${assetCategory}/${assetCategory}-${number}.jpg`,
-      alt: `${categoryName} selected artwork ${number}`
-    };
-  });
-}
-
 function getCategory(id) {
   return categories.find((category) => category.id === id);
 }
 
+const D=Manor.dual;
+const voices={
+ chronoa:D('俺の生い立ちに、不幸をひとつ書き足しましたね。','You slipped a little tragedy into my childhood, I see.'),
+ vel:D('その絵ですか。どちらにお掛けになります？','That one? Of course. Where would you hang it?'),
+ rezel:D('鍵でしたら、俺が預かっております。','The key? It is in my keeping.'),
+ lacrevex:D('四つに分けました。刃の幅だけ、失われましたね。','I made four sections. What was lost was the width of the blade.')
+};
+document.querySelector('#ledger-label').innerHTML=D('四つの系譜を開く','Read the four lineages');
+document.querySelector('#sealed').innerHTML=D('四つの顔は確認された。いずれも、全体ではない。<br>本室の開扉について、四者の見解は未だ一致していない。','Four faces have been confirmed. None is the whole.<br>The four have yet to agree on opening this room.');
 function renderLineage() {
   const cards = categories.filter((category) => category.representative);
 
@@ -137,10 +112,10 @@ function renderLineage() {
         <img src="${category.representative}" alt="" loading="lazy">
         <span class="lineage-meta">
           <strong>${category.name}</strong>
-          <span>${category.role}</span>
-          <span>${category.description}</span>
+          <span>${voices[category.id]}</span>
         </span>
       </button>
+      <a href="../inner/${category.id}.html" class="manor-act">${D('個室へ','Private room')}　↗</a>
     </article>
   `).join("");
 
@@ -175,7 +150,7 @@ function renderLineage() {
 }
 
 function renderFilters() {
-  filterBar.innerHTML = categories.map((category) => `
+  filterBar.innerHTML = categories.filter(c=>!c.disabled).map((category) => `
     <button
       class="filter-button${category.id === activeCategory ? " is-active" : ""}${category.disabled ? " is-disabled" : ""}"
       type="button"
@@ -196,7 +171,7 @@ function renderGallery() {
     <article class="gallery-item">
       <button class="gallery-button" type="button" data-open-work="${index}" aria-label="${work.title}">
         <img src="${work.src}" alt="${work.alt}" loading="lazy">
-        <span class="gallery-caption">
+        <span class="gallery-caption" data-i18n-ignore>
           <strong>${work.title}</strong>
           <span>${work.categoryName} / ${work.id.split("-")[1]}</span>
         </span>
@@ -223,15 +198,18 @@ function openModal(index) {
   if (!work || !modal) return;
 
   activeIndex = index;
-  lastFocusedElement = document.activeElement;
+  if(!modal.open) lastFocusedElement = document.activeElement;
+  Manor.inc("views",work.id);
+  chooseWall(work);
   modalImage.src = work.src;
   modalImage.alt = work.alt;
   modalCategory.textContent = work.categoryName;
   modalTitle.textContent = work.title;
   modalMeta.textContent = `${work.id.toUpperCase()} / Selected archive`;
-  modal.showModal();
+  if(!modal.open) modal.showModal();
+  modal.scrollTop=0;
   document.body.classList.add("is-modal-open");
-  modalClose.focus();
+  modalClose.focus({preventScroll:true});
 }
 
 function closeModal() {
@@ -247,9 +225,31 @@ function moveModal(step) {
   openModal(nextIndex);
 }
 
+function chooseWall(work,full=false) {
+ const box=document.querySelector('#wall-choice'), wall=Manor.selection();
+ const act=(id,label)=>`<button type="button" class="manor-act" data-pick="${id}">${label}</button>`;
+ box.innerHTML=(full? D('代わりに外す一枚は？','Which frame will you take down?')+'<br>'+wall.map(id=>act(id,Manor.art(id).title)).join('')+act('cancel',D('やめる','Cancel')):
+ wall.includes(work.id)?act('remove',D('壁から外す','Take down')):act('add',D('ヴェルの壁に掛ける','Hang on Vel’s wall')))+
+ `<br><a class="manor-act" href="../inner/vel.html">${D('私的蒐集室','Private collection')}　${wall.length} / 3　↗</a>`+
+ (Manor.volatile?D('保存できません。この画面を離れると消えます。','Storage is unavailable. Changes only last on this page.'):'');
+ box.onclick=e=>{
+   const choice=e.target.closest('button')?.dataset.pick;
+   if(!choice)return;
+   if(choice==='add' && wall.length===3) chooseWall(work,true);
+   else {
+     if(choice==='remove')Manor.change(null,work.id);
+     else if(choice!=='cancel')Manor.change(work.id,choice==='add'?null:choice);
+     chooseWall(work);
+   }
+   box.querySelector('button').focus();
+ };
+}
+window.addEventListener('manor:sync',()=>{if(modal.open)chooseWall(visibleWorks[activeIndex])});
 renderLineage();
-renderFilters();
-renderGallery();
+const query=new URLSearchParams(location.search);
+setFilter(categories.find(c=>!c.disabled&&c.id===query.get('face'))?.id||'all');
+const requested=visibleWorks.findIndex(w=>w.id===query.get('work'));
+if(requested>=0)openModal(requested);
 
 document.addEventListener("click", (event) => {
   const filterTrigger = event.target.closest("[data-filter]");
@@ -258,7 +258,7 @@ document.addEventListener("click", (event) => {
   const shortcut = event.target.closest("[data-filter-shortcut]");
   if (shortcut) {
     setFilter(shortcut.dataset.filterShortcut);
-    document.querySelector("#archive")?.scrollIntoView({ behavior: "smooth" });
+    document.querySelector("#archive")?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth" });
   }
 
   const workTrigger = event.target.closest("[data-open-work]");

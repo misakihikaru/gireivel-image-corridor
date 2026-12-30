@@ -1965,3 +1965,8 @@ main {
     transform: scaleY(0.985);
   }
 }
+
+.premise{display:block;color:inherit;margin:20px 0;line-height:1.9;cursor:pointer}
+.premise input{accent-color:#962a38;width:18px;height:18px;vertical-align:middle}
+.contested{border-inline-start:2px solid #b2424c;padding-inline-start:14px}
+#basis{font-size:.9rem;line-height:1.8;color:#cab997}

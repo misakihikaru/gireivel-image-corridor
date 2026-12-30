@@ -912,3 +912,19 @@ img {
     animation-duration: 0.01ms !important;
   }
 }
+
+.lineage-card .manor-act{margin:8px 0 18px 12px}
+.future-entry>div{border:1px solid #95724380;outline:1px solid #94734942;outline-offset:-8px;padding:9%}
+.image-modal[open]{display:block;overflow-y:auto}
+.modal-layout{min-height:100%;height:auto;grid-template-rows:auto}
+.modal-image-frame{height:82svh;align-self:start;position:sticky;top:0}
+.modal-close,.modal-nav{position:fixed;z-index:3}
+.modal-caption{padding:32px 24px 8px 0;overflow-wrap:anywhere}
+@media(max-width:900px){
+ .modal-layout{display:block}
+ .modal-image-frame{position:static;height:57svh;margin-top:24px}
+ .modal-caption{padding:16px 6px}
+ .modal-caption h3{margin:0}
+ .modal-caption p{margin:8px 0}
+ .modal-nav{top:36svh}
+}

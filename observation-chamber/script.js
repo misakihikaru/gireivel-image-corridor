@@ -159,79 +159,6 @@ const counterTargetLabels = {
   closing: "結論 / Closing"
 };
 
-const counterPatternLibraries = {
-  premise: {
-    summaries: [
-      "貴方は結論そのものより、それが成立する前提へ刃を入れました。観測を拒むだけでなく、観測装置の目盛りを疑った構文です。",
-      "反証は結果の否定ではなく、結果を支えた基準へ向けられています。少なくとも、嫌悪を論拠の代用品にはしなかったようですね。"
-    ],
-    questions: [
-      "その前提を退けたあと、代わりに何を判断基準として置きますか。",
-      "借り物ではない前提だと証明するために、貴方は何を引き受けますか。"
-    ]
-  },
-  agency: {
-    summaries: [
-      "反証によって、判断の主語は観測者から貴方自身へ戻りました。誤読を指摘すると同時に、自分で定義する権利を取り戻そうとしています。",
-      "貴方は観測結果に別の自己定義を差し出しました。否定より選択が強く現れたため、これは責任を伴う反証として残ります。"
-    ],
-    questions: [
-      "自分で定義する権利を持つなら、その定義が生む結果も同じように所有しますか。",
-      "誰にも同意されなくても、その自己定義を判断基準として使い続けますか。"
-    ]
-  },
-  condition: {
-    summaries: [
-      "貴方は観測を誤りと断じる代わりに、成立条件を追加しました。精密化にも見えますが、条件は退路としてもよく働きます。",
-      "反証の中心は例外条件でした。結論を壊したのではなく、適用範囲を狭めて自分を外へ出した構造です。"
-    ],
-    questions: [
-      "追加した条件をすべて外したとき、それでも同じ結論を拒めますか。",
-      "その例外を他者にも同じ基準で認めるなら、何が残りますか。"
-    ]
-  },
-  displacement: {
-    summaries: [
-      "誤りの原因は、観測者、質問、状況の側へ移されました。移動が妥当かどうかより、貴方自身の基準がまだ空席であることが残ります。",
-      "反証は外側の不備をよく指摘しました。しかし、外側を取り除いたあとに残る貴方自身の説明は、まだ提出されていません。"
-    ],
-    questions: [
-      "観測者の誤読を取り除いたあと、貴方の文章にはどんな自己説明が残りますか。",
-      "外側に原因を置かずに語るなら、同じ反証をどの主語で書き直しますか。"
-    ]
-  },
-  reframing: {
-    summaries: [
-      "貴方は語の定義を組み替え、観測と異なる枠を置きました。逃避とは限りませんが、新しい額縁もまた作品の一部です。",
-      "否定より言い換えが優位でした。同じ材料へ別の名前を与え、その名称によって結論の位置を動かしています。"
-    ],
-    questions: [
-      "その新しい定義を他者へ適用されたときも、同じ意味として受け入れますか。",
-      "名前を再び外したとき、二つの解釈を分ける具体的な差は何ですか。"
-    ]
-  },
-  concession: {
-    summaries: [
-      "貴方は観測の一部を認め、境界線だけを争いました。全面否定より精度は高い。ただし、認めた箇所はもう外へ捨てられません。",
-      "反証の内部に承認が残っています。異議は結果を消さず、どこまでなら所有できるかという線引きへ変わりました。"
-    ],
-    questions: [
-      "認めた部分だけを残すなら、それは今後どの選択に責任を持たせますか。",
-      "拒んだ境界と受け入れた境界を分けた基準は、本当に同じものですか。"
-    ]
-  },
-  denial: {
-    summaries: [
-      "誤っているという宣言は明瞭でした。しかし、代わりの前提はまだ空白です。否定は扉を閉じますが、部屋の所在までは示しません。",
-      "反発は記録されましたが、反証を支える基準は十分に置かれていません。拒絶の強度を、説明の精度と取り違えないことです。"
-    ],
-    questions: [
-      "否定の言葉を一度外し、代わりの説明だけで同じ主張を組み立てられますか。",
-      "誤りだと示すために必要な基準を、一文で置くなら何ですか。"
-    ]
-  }
-};
-
 const elements = {
   views: [...document.querySelectorAll("[data-view]")],
   stageStatus: document.querySelector("[data-stage-status]"),
@@ -290,7 +217,7 @@ let currentQuestion = 0;
 let sessionSignals = createSignalSet();
 let sessionSeed = 2166136261;
 let totalCharacters = 0;
-let silenceCount = 0;
+let silenceCount = 0, evidence = 0;
 let isSealing = false;
 let activeRecord = null;
 
@@ -523,9 +450,8 @@ function analyzeAnswer(rawAnswer, questionIndex) {
     "punishment"
   ]);
 
-  const lengthEvidence = Math.min(compactLength / 5, 18);
-
-  signals.responsibility += lengthEvidence + firstPerson * 5 + responsibility * 9 + causal * 3;
+  const matches = responsibility + avoidance + contradiction + exposure + attachment + control + moral;
+  signals.responsibility += firstPerson * 5 + responsibility * 9 + causal * 3;
   signals.responsibility -= externalActors * 2;
   signals.avoidance += avoidance * 14 + conditional * 4 + externalActors * 2;
   signals.contradiction += contradiction * 10 + Math.min(negation, 5) * 2;
@@ -534,10 +460,6 @@ function analyzeAnswer(rawAnswer, questionIndex) {
   signals.control += control * 9;
   signals.moral += moral * 10;
 
-  if (compactLength < 12) signals.avoidance += 18;
-  if (compactLength > 80) signals.responsibility += 8;
-  if (contradiction > 0 && causal === 0) signals.avoidance += 5;
-  if (contradiction > 1 && firstPerson > 0) signals.exposure += 6;
 
   if (questionIndex === 0) {
     signals.control += control * 5;
@@ -551,9 +473,6 @@ function analyzeAnswer(rawAnswer, questionIndex) {
   if (questionIndex === 1) {
     signals.moral += moral * 6;
     signals.responsibility += causal * 5;
-    if (/^(はい|いいえ|選ぶ|選ばない|yes|no|choose|do not choose)[。.!！]?$/i.test(text)) {
-      signals.avoidance += 20;
-    }
   }
 
   if (questionIndex === 2) {
@@ -574,15 +493,7 @@ function analyzeAnswer(rawAnswer, questionIndex) {
     signals[key] = Math.max(0, signals[key]);
   });
 
-  return { signals, compactLength, normalizedText: text };
-}
-
-function analyzeSilence(questionIndex) {
-  const signals = createSignalSet();
-  signals.avoidance = 26;
-  signals.contradiction = questionIndex === 3 ? 8 : 3;
-  signals.control = 4;
-  return signals;
+  return { signals, matches, compactLength, normalizedText: text };
 }
 
 function normalizeSignals(signals) {
@@ -607,24 +518,24 @@ function normalizeSignals(signals) {
 function buildTraces(normalized) {
   return {
     agency: clamp(
-      Math.round(normalized.responsibility * 0.78 + (100 - normalized.avoidance) * 0.22),
-      5,
-      97
+      Math.round(normalized.responsibility),
+      0,
+      100
     ),
     exposure: clamp(
       Math.round(normalized.exposure * 0.86 + normalized.contradiction * 0.14),
-      4,
-      97
+      0,
+      100
     ),
     gravity: clamp(
       Math.round(normalized.attachment * 0.82 + normalized.control * 0.18),
-      4,
-      97
+      0,
+      100
     ),
     fracture: clamp(
       Math.round(normalized.contradiction * 0.68 + normalized.avoidance * 0.32),
-      4,
-      97
+      0,
+      100
     )
   };
 }
@@ -632,12 +543,11 @@ function buildTraces(normalized) {
 function selectObserver(normalized, traces, seed) {
   const scores = {
     chronoa: normalized.moral * 0.82 + normalized.control * 0.35 + traces.fracture * 0.18,
-    vel: traces.exposure * 0.82 + normalized.control * 0.18 + (100 - traces.agency) * 0.12,
+    vel: traces.exposure * 0.82 + normalized.control * 0.18,
     rezel: traces.gravity * 0.96 + traces.exposure * 0.16 + traces.agency * 0.08,
     lacrevex:
       traces.fracture * 0.88 +
-      normalized.avoidance * 0.34 +
-      (100 - traces.agency) * 0.18
+      normalized.avoidance * 0.34
   };
 
   const highest = Math.max(...Object.values(scores));
@@ -660,152 +570,22 @@ function hashText(text, seed = 2166136261) {
 }
 
 function createCounterRecord(rawAnswer, target, record) {
-  const text = rawAnswer.normalize("NFKC").replace(/\s+/g, " ").trim();
-  const compactLength = text.replace(/\s/g, "").length;
-  const firstPerson = countTerms(text, ["私", "俺", "僕", "自分", "わたし", "わたくし", "i", "me", "my", "myself"]);
-  const responsibility = countTerms(text, [
-    "責任",
-    "引き受け",
-    "選ぶ",
-    "選んだ",
-    "決める",
-    "決めた",
-    "私が",
-    "俺が",
-    "自分が",
-    "responsibility",
-    "responsible",
-    "accountable",
-    "accept",
-    "own",
-    "choose",
-    "chose",
-    "decide",
-    "decided"
-  ]);
-  const premise = countTerms(text, [
-    "前提",
-    "基準",
-    "根拠",
-    "定義",
-    "解釈",
-    "文脈",
-    "意味",
-    "成り立",
-    "premise",
-    "standard",
-    "basis",
-    "definition",
-    "interpretation",
-    "context",
-    "meaning",
-    "assumption"
-  ]);
-  const conditional = countTerms(text, ["もし", "なら", "場合", "次第", "限り", "によって", "ときだけ", "if", "unless", "when", "depending", "provided", "only if"]);
-  const external = countTerms(text, [
-    "相手",
-    "他人",
-    "社会",
-    "状況",
-    "質問",
-    "観測者",
-    "観測側",
-    "判定",
-    "そちら",
-    "other",
-    "others",
-    "society",
-    "situation",
-    "question",
-    "observer",
-    "judgment",
-    "you"
-  ]);
-  const reframing = countTerms(text, [
-    "ではなく",
-    "というより",
-    "むしろ",
-    "言い換",
-    "区別",
-    "二択",
-    "別の意味",
-    "rather than",
-    "instead",
-    "reframe",
-    "distinguish",
-    "binary",
-    "another meaning"
-  ]);
-  const concession = countTerms(text, ["確かに", "一部", "認め", "その点", "当たって", "否定しない", "certainly", "partly", "part", "admit", "agree", "not deny"]);
-  const denial = countTerms(text, [
-    "違う",
-    "誤り",
-    "誤って",
-    "間違",
-    "当たっていない",
-    "そうではない",
-    "否定",
-    "different",
-    "wrong",
-    "error",
-    "mistaken",
-    "incorrect",
-    "not true",
-    "deny"
-  ]);
-  const causal = countTerms(text, ["なぜなら", "だから", "ため", "理由", "ゆえ", "ので", "because", "therefore", "reason", "since", "so that"]);
-  const contrast = countTerms(text, ["でも", "しかし", "けれど", "ただし", "一方", "それでも", "but", "however", "although", "yet", "nevertheless"]);
-  const seed = hashText(`${target}|${text}`, record.seed);
-  const structuralEvidence =
-    firstPerson +
-    responsibility +
-    premise +
-    conditional +
-    external +
-    reframing +
-    concession +
-    denial +
-    causal +
-    contrast;
-
-  let pattern = "premise";
-  if (structuralEvidence === 0) {
-    pattern = "denial";
-  } else if (compactLength < 24 && denial > 0 && premise + causal + responsibility === 0) {
-    pattern = "denial";
-  } else {
-    const scores = {
-      premise: premise * 8 + causal * 2 + contrast,
-      agency: firstPerson * 3 + responsibility * 7 + causal,
-      condition: conditional * 8 + contrast * 2,
-      displacement: external * 6 + conditional,
-      reframing: reframing * 8 + premise * 2 + contrast,
-      concession: concession * 10 + contrast * 2,
-      denial: denial * 3 + (compactLength < 42 ? 3 : 0)
-    };
-    const highest = Math.max(...Object.values(scores));
-    const candidates = Object.entries(scores)
-      .filter(([, value]) => value === highest)
-      .map(([key]) => key);
-    pattern = candidates[seed % candidates.length];
-  }
-
-  const library = counterPatternLibraries[pattern] || counterPatternLibraries.premise;
-  const summary = library.summaries[seed % library.summaries.length];
-  const question = library.questions[(seed >>> 5) % library.questions.length];
-  const scarIntensity = clamp(
-    Math.round(30 + Math.min(compactLength, 120) * 0.34 + (contrast + premise + responsibility) * 3),
-    32,
-    92
-  );
-
+  const noReading = ['silent','thin'].includes(record.kind);
+  const mistake = document.querySelector('#wrong-premise').checked;
+  const challenge = /前提|根拠|決めつけ|誤読|読み違|証拠|premise|evidence|misread|assum/i.test(rawAnswer);
+  const withdraw = noReading || mistake || challenge;
+  const grounds = {
+    opening: "その出発点は、俺が置いた。貴方の証言として扱う資格はありません。起点を撤回します。",
+    reading: "拾った語と、貴方の意図をつなぐ証拠がありません。俺の読みを撤回します。",
+    closing: "ここまでの記録から、その先までは導けません。結論を撤回します。"
+  };
   return {
-    timestamp: new Date().toISOString(),
-    target,
-    pattern,
-    summary,
-    question,
-    scarIntensity
+    timestamp: new Date().toISOString(), target,
+    pattern: noReading ? "unobserved" : withdraw ? "withdrawn" : "disputed",
+    summary: noReading ? "記録できたのは、俺の道具では測れなかったという一点です。貴方についての推論は一切残しません。"
+      : withdraw ? grounds[target] : "この箇所には異議が残ります。原文を手放した俺には、反論を退ける材料もありません。判断を保留します。",
+    question: withdraw ? "この刃を先に当てるべきだったのは、俺のほうでしたね。" : "同じ言葉を、別の観測者ならどう読んだでしょうね。",
+    scarIntensity: 38
   };
 }
 
@@ -824,8 +604,9 @@ function getDominantTrace(traces) {
 
 function createRecord() {
   const normalized = normalizeSignals(sessionSignals);
-  const traces = buildTraces(normalized);
-  const observer = selectObserver(normalized, traces, sessionSeed);
+  const kind = silenceCount === questions.length ? 'silent' : totalCharacters < 20 || evidence < 2 ? 'thin' : 'reading';
+  const traces = kind==='reading' ? buildTraces(normalized) : {agency:0,exposure:0,gravity:0,fracture:0};
+  const observer = kind==='reading' ? selectObserver(normalized, traces, sessionSeed) : 'lacrevex';
   const timestamp = new Date().toISOString();
   const visit = (storedHistory?.completed || 0) + 1;
   const recordSeed = hashText(`${Object.values(traces).join("-")}|${timestamp}|${visit}`);
@@ -841,8 +622,9 @@ function createRecord() {
     visit,
     observer,
     traces,
-    dominantTrace: getDominantTrace(traces),
-    confidence,
+    kind, silenceCount, evidence,
+    dominantTrace: kind==="reading" ? getDominantTrace(traces) : null,
+    confidence: kind==="reading" ? confidence : 0,
     seed: recordSeed,
     variants: {
       title: recordSeed % 3,
@@ -979,6 +761,7 @@ function resetSession() {
   sessionSeed = 2166136261;
   totalCharacters = 0;
   silenceCount = 0;
+  evidence = 0;
   isSealing = false;
   activeRecord = null;
   document.body.classList.remove("is-sealing");
@@ -1001,16 +784,14 @@ function sealAnswer(answer, isSilence = false) {
   isSealing = true;
   document.body.classList.add("is-sealing");
   elements.answerError.textContent = "";
-  elements.answer.disabled = true;
   elements.submitSilence.disabled = true;
   elements.form.querySelector('button[type="submit"]').disabled = true;
 
   if (isSilence) {
-    mergeSignals(sessionSignals, analyzeSilence(currentQuestion));
     silenceCount += 1;
-    sessionSeed = hashText(`[silence:${currentQuestion}]`, sessionSeed);
   } else {
     const analysis = analyzeAnswer(transientAnswer, currentQuestion);
+    evidence += analysis.matches;
     mergeSignals(sessionSignals, analysis.signals);
     totalCharacters += analysis.compactLength;
     sessionSeed = hashText(analysis.normalizedText, sessionSeed);
@@ -1024,7 +805,6 @@ function sealAnswer(answer, isSilence = false) {
   window.setTimeout(() => {
     currentQuestion += 1;
     document.body.classList.remove("is-sealing");
-    elements.answer.disabled = false;
     elements.submitSilence.disabled = false;
     elements.form.querySelector('button[type="submit"]').disabled = false;
     isSealing = false;
@@ -1044,7 +824,7 @@ function sealAnswer(answer, isSilence = false) {
 function finishObservation() {
   elements.processingCopy.textContent =
     silenceCount === questions.length
-      ? "沈黙を四つの痕跡へ変換し、回答原文が存在しないことを確認しています。"
+      ? "提出された沈黙に、言葉を補わず封をします。"
       : "回答原文を破棄し、痕跡だけをこの端末へ残しています。";
   activateView("processing");
 
@@ -1052,7 +832,7 @@ function finishObservation() {
   window.setTimeout(() => {
     const record = createRecord();
     storedHistory = buildStoredHistory(record);
-    writeStoredHistory(storedHistory);
+    document.querySelector("#write-failed").hidden=writeStoredHistory(storedHistory);
     renderPriorRecord();
     renderResult(record);
     activateView("result", elements.resultTitle);
@@ -1067,6 +847,27 @@ function confidenceText(confidence) {
 
 function getResultCopy(record) {
   const library = resultLibraries[record.observer] || resultLibraries.lacrevex;
+  if(record.kind==='silent'||record.kind==='thin'){
+    const silent=record.kind==='silent';
+    return {
+      library:{...library,kicker:"Lacrevex / Registrar"},
+      title:silent?"四つの沈黙。":"観測不能。",
+      opening:silent?"四度、沈黙が提出されました。":"俺の手元の語彙と分量では、読みを支えられません。",
+      reading:"理由の欄に筆を入れた瞬間、これは俺の供述になる。",
+      closing:"空欄のまま、俺の名で封をします。"
+    };
+  }
+  if(record.kind==='reading'){
+    const lines={
+      chronoa:["許可のありか。","善悪や許可、支配を表す語と、論理の切れ目に重みを置きました。","立派な善行を一つ想像してください。俺も、立派だと思いますよ。","さて、それを理由に、明日は何をお許しになる？"],
+      vel:["額の外。","欲望や自己を語る言葉と、選択を握る言葉に重みを置きました。","残したいものを、額に入れて差し上げましょう。","額の外のものにまで、値札をお付けしますか。"],
+      rezel:["結び目の持ち主。","関係や所有を示す語に、欲望と引き受けの痕跡を重ねました。","同じ誓いを、今夜もう一度だけ口にできると致しましょう。","昨日の貴方に、今夜の返事を決める権利がございますか。"],
+      lacrevex:["接ぎ目に置いた刃。","逆接や否定、条件をつける言い回しに重みを置きました。","「しかし」が二度あっても、矛盾が二つあるとは限りません。","俺の問いから、前提を一つ抜いてみてください。まだ同じ問いですか。"]
+    };
+    const [title,opening,reading,closing]=lines[record.observer]||lines.lacrevex;
+    return {library,title,opening,reading,closing};
+  }
+  // Replay pre-revision results with their original wording.
   const variants = record.variants || {
     title: record.seed % 3,
     opening: (record.seed >>> 3) % 3,
@@ -1100,6 +901,11 @@ function resetCounterForm() {
 
 function renderCounterRecord(record) {
   const appeal = record?.appeal;
+  for(const key of ['opening','reading','closing']){
+    const line=elements['result'+key[0].toUpperCase()+key.slice(1)];
+    line.classList.toggle('contested',appeal?.target===key);
+  }
+  document.querySelector('#revision-status').textContent=appeal?.pattern==="withdrawn"?"観測者による撤回":appeal?.pattern==="unobserved"?"推論なし":"異議の記録";
   const hasAppeal = Boolean(appeal?.question && appeal?.summary);
 
   if (elements.counterThreshold) elements.counterThreshold.hidden = hasAppeal;
@@ -1131,7 +937,17 @@ function renderResult(record) {
   elements.resultReading.textContent = copy.reading;
   elements.resultClosing.textContent = copy.closing;
   elements.resultSignature.textContent = library.signature;
-  elements.confidenceLabel.textContent = confidenceText(record.confidence);
+  const unobserved=['thin','silent'].includes(record.kind);
+  elements.confidenceLabel.textContent = unobserved?'—':confidenceText(record.confidence);
+  const basis=document.querySelector('#basis');
+  basis.hidden=!record.kind;
+  basis.textContent=unobserved?"記録係のみ。四つの指標は算出していません。":"数値は文中の語に重みを付けた目安です。最大の指標と担当者は別々に決まります。沈黙は加点しません。";
+  if(record.kind==='reading'){
+    const counts=document.createElement('small');
+    counts.dataset.i18nIgnore='';
+    counts.textContent='　'+record.evidence+' MATCHES　/　'+record.silenceCount+' SILENT';
+    basis.append(counts);
+  }
   elements.recordVisit.textContent = String(record.visit).padStart(2, "0");
 
   elements.counterTargetCopies.forEach((targetCopy) => {
@@ -1147,7 +963,7 @@ function renderResult(record) {
       item.innerHTML = `
         <div class="trace-label">
           <span>${definition.label} / ${definition.short}</span>
-          <b>${String(value).padStart(2, "0")}</b>
+          <b>${unobserved?"—":String(value).padStart(2, "0")}</b>
         </div>
         <div class="trace-track" aria-hidden="true"><span></span></div>
       `;
@@ -1205,7 +1021,7 @@ function sealCounterObservation(rawAnswer, target) {
       version: STORAGE_VERSION,
       last: activeRecord
     };
-    writeStoredHistory(storedHistory);
+    document.querySelector("#write-failed").hidden=writeStoredHistory(storedHistory);
   }
 
   resetCounterForm();
@@ -1274,7 +1090,7 @@ function burnStoredRecord() {
   try {
     window.localStorage.removeItem(STORAGE_KEY);
   } catch {
-    // The room still forgets the in-memory record when storage is unavailable.
+    setStageStatus("Storage unavailable"); return;
   }
 
   storedHistory = null;
@@ -1292,6 +1108,10 @@ elements.cancelCounter?.addEventListener("click", closeCounterObservation);
 elements.burnRecord?.addEventListener("click", requestBurnRecord);
 elements.confirmBurn?.addEventListener("click", burnStoredRecord);
 
+// A disabled textarea can lose IME input after refocus. Gate only the brief sealing transition.
+elements.answer?.addEventListener("beforeinput", event => {
+  if (isSealing) event.preventDefault();
+});
 elements.answer?.addEventListener("input", () => {
   elements.characterCount.textContent = String(elements.answer.value.length);
   if (elements.answerError.textContent) elements.answerError.textContent = "";
@@ -1306,6 +1126,7 @@ elements.answer?.addEventListener("keydown", (event) => {
 
 elements.form?.addEventListener("submit", (event) => {
   event.preventDefault();
+  if(isSealing) return;
   const answer = elements.answer.value.trim();
 
   if (answer.replace(/\s/g, "").length < 4) {
